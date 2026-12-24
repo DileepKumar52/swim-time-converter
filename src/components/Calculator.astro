@@ -1,5 +1,15 @@
 ---
 import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n/config.ts';
+import { getTranslations } from '../lib/i18n/index.ts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = getTranslations(locale);
+const c = t.calc;
 ---
 
 <section
@@ -7,23 +17,23 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
   aria-labelledby="calculator-heading"
   class="scroll-mt-20"
 >
-  <h2 id="calculator-heading" class="sr-only">Convert Swimming Times Between SCY, SCM and LCM</h2>
+  <h2 id="calculator-heading" class="sr-only">{t.home.calculatorH2}</h2>
 
   <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
-    <!-- Input Panel -->
     <form
       id="swim-converter-form"
+      data-i18n={JSON.stringify(c)}
       novalidate
       class="rounded-[12px] border border-hairline-strong bg-canvas-elevated p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-7"
     >
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
         <div>
-          <p class="mono-eyebrow text-mute">Input</p>
-          <p class="mt-0.5 text-sm font-medium text-ink">Race Time &amp; Event Details</p>
+          <p class="mono-eyebrow text-mute">{c.inputEyebrow}</p>
+          <p class="mt-0.5 text-sm font-medium text-ink">{c.inputTitle}</p>
         </div>
         <div
           role="group"
-          aria-label="Time input mode"
+          aria-label={c.timeLabel}
           class="inline-flex rounded-[6px] border border-hairline bg-canvas p-0.5"
         >
           <button
@@ -32,7 +42,7 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
             aria-pressed="true"
             class="rounded-[4px] border border-hairline bg-canvas-elevated px-2.5 py-1 text-xs font-medium text-ink shadow-[var(--shadow-whisper)] transition-colors focus-ring"
           >
-            mm:ss.hh
+            {c.modeCombined}
           </button>
           <button
             type="button"
@@ -40,19 +50,18 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
             aria-pressed="false"
             class="rounded-[4px] border border-transparent px-2.5 py-1 text-xs font-medium text-body transition-colors hover:text-ink focus-ring"
           >
-            Min / Sec / .hh
+            {c.modeSplit}
           </button>
         </div>
       </div>
 
-      <!-- Time Input -->
       <div class="mt-5">
         <div id="combined-time-group">
-          <div class="flex items-baseline justify-between gap-2">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
             <label for="time-input" class="text-sm font-medium tracking-[-0.01em] text-ink">
-              Swimming Time
+              {c.timeLabel}
             </label>
-            <span class="text-xs text-mute">e.g. 25.45, 1:05.30, 12:45.67</span>
+            <span class="text-xs text-mute">{c.timeExampleHint}</span>
           </div>
           <input
             id="time-input"
@@ -66,16 +75,14 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
             aria-describedby="time-error time-help"
             class="mt-1.5 h-12 w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3.5 font-mono text-xl font-medium tracking-[-0.02em] text-ink tabular-nums placeholder:text-faint transition-colors hover:border-hairline-strong focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink/25"
           />
-          <p id="time-help" class="mt-1.5 text-xs text-mute">
-            Accepts seconds (`25.45`), minutes and seconds (`1:05.30`), or events over 59 minutes (`62:10.40`).
-          </p>
+          <p id="time-help" class="mt-1.5 text-xs text-mute">{c.timeHelp}</p>
         </div>
 
         <div id="split-time-group" class="hidden">
-          <p class="text-sm font-medium tracking-[-0.01em] text-ink">Swimming Time</p>
+          <p class="text-sm font-medium tracking-[-0.01em] text-ink">{c.timeLabel}</p>
           <div class="mt-1.5 grid grid-cols-3 gap-2.5">
             <div>
-              <label for="split-minutes" class="block text-xs text-mute">Minutes</label>
+              <label for="split-minutes" class="block text-xs text-mute">{c.minutesLabel}</label>
               <input
                 id="split-minutes"
                 name="minutes"
@@ -90,7 +97,7 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
               />
             </div>
             <div>
-              <label for="split-seconds" class="block text-xs text-mute">Seconds (00–59)</label>
+              <label for="split-seconds" class="block text-xs text-mute">{c.secondsLabel}</label>
               <input
                 id="split-seconds"
                 name="seconds"
@@ -105,7 +112,7 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
               />
             </div>
             <div>
-              <label for="split-hundredths" class="block text-xs text-mute">Hundredths (.00–.99)</label>
+              <label for="split-hundredths" class="block text-xs text-mute">{c.hundredthsLabel}</label>
               <input
                 id="split-hundredths"
                 name="hundredths"
@@ -130,11 +137,10 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
         ></p>
       </div>
 
-      <!-- Course Selection + Swap -->
       <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
         <div>
           <label for="from-course" class="block text-sm font-medium tracking-[-0.01em] text-ink">
-            Convert From
+            {c.fromCourseLabel}
           </label>
           <select
             id="from-course"
@@ -143,7 +149,7 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
           >
             {COURSE_LIST.map((course) => (
               <option value={course.id} selected={course.id === 'SCY'}>
-                {course.id} — {course.name} ({course.poolLengthLabel})
+                {course.id} — {c.courses[course.id].name} ({c.courses[course.id].poolLengthLabel})
               </option>
             ))}
           </select>
@@ -153,8 +159,8 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
           <button
             type="button"
             id="swap-courses-btn"
-            aria-label="Swap source and destination courses"
-            title="Swap courses"
+            aria-label={c.swapAriaLabel}
+            title={c.swapAriaLabel}
             class="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:h-10 sm:w-10 sm:px-0"
           >
             <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -162,13 +168,13 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
               <path d="M3 12h18" />
               <path d="M17 8l4 4-4 4" />
             </svg>
-            <span class="sm:hidden">Swap Courses</span>
+            <span class="sm:hidden">{c.swapLabel}</span>
           </button>
         </div>
 
         <div>
           <label for="to-course" class="block text-sm font-medium tracking-[-0.01em] text-ink">
-            Convert To
+            {c.toCourseLabel}
           </label>
           <select
             id="to-course"
@@ -177,17 +183,16 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
           >
             {COURSE_LIST.map((course) => (
               <option value={course.id} selected={course.id === 'LCM'}>
-                {course.id} — {course.name} ({course.poolLengthLabel})
+                {course.id} — {c.courses[course.id].name} ({c.courses[course.id].poolLengthLabel})
               </option>
             ))}
           </select>
         </div>
       </div>
 
-      <!-- Stroke Selection -->
       <div class="mt-5">
         <span class="block text-sm font-medium tracking-[-0.01em] text-ink" id="stroke-label">
-          Stroke
+          {c.strokeLabel}
         </span>
         <div
           id="stroke-selector"
@@ -208,16 +213,15 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
                   : 'border-hairline bg-canvas-elevated text-body hover:border-hairline-strong hover:bg-surface-hover hover:text-ink',
               ]}
             >
-              {stroke.name === 'Individual Medley' ? 'IM' : stroke.name}
+              {c.strokes[stroke.id].pillLabel}
             </button>
           ))}
         </div>
       </div>
 
-      <!-- Distance / Event Selection -->
       <div class="mt-5">
         <label for="distance-select" class="block text-sm font-medium tracking-[-0.01em] text-ink">
-          Event Distance
+          {c.distanceLabel}
         </label>
         <div class="mt-1.5 flex flex-col gap-3 sm:flex-row sm:items-center">
           <select
@@ -232,34 +236,28 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
             <option value="1000">1000 yd (→ 800 m)</option>
             <option value="1650">1650 yd (→ 1500 m)</option>
           </select>
-          <p id="mapping-hint" class="text-xs text-mute">
-            Standard 100 yd Freestyle maps to 100 m Freestyle.
-          </p>
+          <p id="mapping-hint" class="text-xs text-mute"></p>
         </div>
       </div>
 
-      <!-- Form Actions -->
       <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-hairline pt-4">
         <button
           type="submit"
           class="inline-flex h-10 items-center justify-center rounded-full border border-primary bg-primary px-5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover focus-ring"
         >
-          Convert Time
+          {c.convertBtn}
         </button>
         <button
           type="button"
           id="reset-btn"
           class="inline-flex h-10 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-3.5 text-sm font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring"
         >
-          Reset
+          {c.resetBtn}
         </button>
-        <span class="ml-auto hidden text-xs text-mute sm:inline">
-          Updates automatically as you type
-        </span>
+        <span class="ml-auto hidden text-xs text-mute sm:inline">{c.autoUpdateHint}</span>
       </div>
     </form>
 
-    <!-- Results Panel -->
     <aside
       aria-labelledby="result-heading"
       aria-live="polite"
@@ -267,10 +265,8 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
     >
       <div class="flex items-center justify-between gap-2 border-b border-hairline pb-4">
         <div>
-          <p class="mono-eyebrow text-mute">Converted Result</p>
-          <h3 id="result-heading" class="mt-0.5 text-sm font-medium text-ink">
-            Performance Equivalency
-          </h3>
+          <p class="mono-eyebrow text-mute">{c.resultEyebrow}</p>
+          <h3 id="result-heading" class="mt-0.5 text-sm font-medium text-ink">{c.resultTitle}</h3>
         </div>
         <span
           id="result-course-badge"
@@ -280,11 +276,10 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
         </span>
       </div>
 
-      <!-- Success State -->
       <div id="result-success" class="mt-5">
         <div class="rounded-[10px] border border-hairline bg-canvas px-4 py-5 text-center sm:text-left">
           <p id="result-event-to" class="text-xs font-medium text-mute">
-            100m Freestyle · Long Course Meters
+            100m {c.strokes.FR.name} · {c.courses.LCM.name}
           </p>
           <p
             id="result-time"
@@ -292,9 +287,7 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
           >
             57.10
           </p>
-          <p id="result-pace-summary" class="mt-2 text-xs text-body tabular-nums">
-            Pace: 57.10 / 100m · 1 turn (50m pool)
-          </p>
+          <p id="result-pace-summary" class="mt-2 text-xs text-body tabular-nums"></p>
         </div>
 
         <div class="mt-4 flex flex-wrap gap-2">
@@ -307,53 +300,42 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
             </svg>
-            <span id="copy-time-label">Copy Time</span>
+            <span id="copy-time-label">{c.copyTimeBtn}</span>
           </button>
           <button
             type="button"
             id="copy-summary-btn"
             class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:flex-none"
           >
-            <span id="copy-summary-label">Copy Summary</span>
+            <span id="copy-summary-label">{c.copySummaryBtn}</span>
           </button>
         </div>
 
         <p id="copy-feedback" role="status" aria-live="polite" class="mt-2 min-h-[1rem] text-xs font-medium text-ink"></p>
 
-        <!-- Result Breakdown Table -->
         <dl class="mt-3 divide-y divide-hairline border-t border-hairline text-xs">
           <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-mute">Original</dt>
-            <dd id="detail-original" class="text-right font-medium text-ink tabular-nums">
-              50.00 · 100yd Freestyle (SCY)
-            </dd>
+            <dt class="text-mute">{c.detailOriginal}</dt>
+            <dd id="detail-original" class="text-right font-medium text-ink tabular-nums"></dd>
           </div>
           <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-mute">Event Mapping</dt>
-            <dd id="detail-mapping" class="text-right font-medium text-ink">
-              100yd → 100m Freestyle
-            </dd>
+            <dt class="text-mute">{c.detailMapping}</dt>
+            <dd id="detail-mapping" class="text-right font-medium text-ink"></dd>
           </div>
           <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-mute">Pace per 100</dt>
-            <dd id="detail-pace" class="text-right font-medium text-ink tabular-nums">
-              50.00/yd → 57.10/m
-            </dd>
+            <dt class="text-mute">{c.detailPace}</dt>
+            <dd id="detail-pace" class="text-right font-medium text-ink tabular-nums"></dd>
           </div>
           <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-mute">Turns</dt>
-            <dd id="detail-turns" class="text-right font-medium text-ink tabular-nums">
-              3 turns → 1 turn
-            </dd>
+            <dt class="text-mute">{c.detailTurns}</dt>
+            <dd id="detail-turns" class="text-right font-medium text-ink tabular-nums"></dd>
           </div>
           <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-mute">Formula</dt>
-            <dd id="detail-formula" class="text-right font-mono text-ink tabular-nums">
-              (50.00s × 1.11) + 1.60s
-            </dd>
+            <dt class="text-mute">{c.detailFormula}</dt>
+            <dd id="detail-formula" class="text-right font-mono text-ink tabular-nums"></dd>
           </div>
           <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-mute">Standard</dt>
+            <dt class="text-mute">{c.detailStandard}</dt>
             <dd id="detail-source" class="text-right font-medium text-ink">
               Colorado Time Systems / USA Swimming
             </dd>
@@ -363,15 +345,10 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
         <ul id="detail-notes" class="mt-3 space-y-1.5 rounded-[8px] border border-hairline bg-canvas p-3 text-xs leading-relaxed text-body"></ul>
       </div>
 
-      <!-- Unavailable / Error State -->
       <div id="result-unavailable" class="mt-5 hidden">
         <div class="rounded-[10px] border border-warning-border bg-warning-soft p-4">
-          <p id="unavailable-title" class="text-sm font-semibold text-warning-deep">
-            Conversion Unavailable
-          </p>
-          <p id="unavailable-message" class="mt-1.5 text-xs leading-relaxed text-ink">
-            Select a valid swimming time and supported course combination.
-          </p>
+          <p id="unavailable-title" class="text-sm font-semibold text-warning-deep">{c.unavailableTitle}</p>
+          <p id="unavailable-message" class="mt-1.5 text-xs leading-relaxed text-ink"></p>
         </div>
       </div>
     </aside>
@@ -379,14 +356,13 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
 </section>
 
 <script>
-  import {
-    COURSES,
-    STROKES,
-    findEventRule,
-    getAvailableDistances,
-  } from '../lib/conversion/data/standards.ts';
+  import { COURSES, findEventRule, getAvailableDistances } from '../lib/conversion/data/standards.ts';
   import { convertSwimTime, formatConversionSummary } from '../lib/conversion/engine.ts';
   import type { ConversionResult, Course, Stroke } from '../lib/conversion/types.ts';
+  import type { TranslationDictionary } from '../lib/i18n/types.ts';
+
+  const form = document.getElementById('swim-converter-form') as HTMLFormElement;
+  const i18n = JSON.parse(form.dataset.i18n ?? '{}') as TranslationDictionary['calc'];
 
   const DEFAULT_STATE = {
     timeInput: '50.00',
@@ -401,7 +377,6 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
   let lastResult: ConversionResult | null = null;
   let copyTimer: number | undefined;
 
-  const form = document.getElementById('swim-converter-form') as HTMLFormElement;
   const modeCombinedBtn = document.getElementById('mode-combined-btn') as HTMLButtonElement;
   const modeSplitBtn = document.getElementById('mode-split-btn') as HTMLButtonElement;
   const combinedGroup = document.getElementById('combined-time-group') as HTMLDivElement;
@@ -445,24 +420,38 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
   const copySummaryLabel = document.getElementById('copy-summary-label') as HTMLSpanElement;
   const copyFeedback = document.getElementById('copy-feedback') as HTMLParagraphElement;
 
+  function interpolate(template: string, vars: Record<string, string | number>): string {
+    return template.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+  }
+
+  function localizedErrorMessage(result: Extract<ConversionResult, { ok: false }>): string {
+    if (result.code && result.code in i18n.errors) {
+      return i18n.errors[result.code];
+    }
+    if (result.reason === 'UNAVAILABLE_MAPPING' && state.stroke === 'IM' && state.distance === 100 && state.toCourse === 'LCM') {
+      return i18n.errors.UNAVAILABLE_100_IM_LCM;
+    }
+    if (result.reason === 'UNSUPPORTED_EVENT') {
+      return i18n.errors.UNSUPPORTED_EVENT;
+    }
+    if (result.reason === 'UNAVAILABLE_MAPPING') {
+      return i18n.errors.UNAVAILABLE_MAPPING;
+    }
+    return result.message;
+  }
+
   function buildTimeStringFromSplit(): string {
     const rawMin = splitMinutes.value.trim();
     const rawSec = splitSeconds.value.trim();
     const rawHun = splitHundredths.value.trim();
-
     if (!rawMin && !rawSec && !rawHun) return '';
     if (rawMin && !/^\d+$/.test(rawMin)) return rawMin;
     if (rawSec && !/^\d+$/.test(rawSec)) return rawSec;
     if (rawHun && !/^\d+$/.test(rawHun)) return `.${rawHun}`;
-
     const minNum = rawMin ? Number(rawMin) : 0;
     const secStr = rawSec === '' ? '00' : rawSec;
     const hunStr = rawHun === '' ? '00' : rawHun;
-
-    if (minNum > 0) {
-      return `${minNum}:${secStr.padStart(2, '0')}.${hunStr}`;
-    }
-    return `${secStr}.${hunStr}`;
+    return minNum > 0 ? `${minNum}:${secStr.padStart(2, '0')}.${hunStr}` : `${secStr}.${hunStr}`;
   }
 
   function syncSplitFromCombined(raw: string): void {
@@ -489,7 +478,6 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
   function setInputMode(mode: 'combined' | 'split'): void {
     if (state.inputMode === mode) return;
     state.inputMode = mode;
-
     const isCombined = mode === 'combined';
     modeCombinedBtn.setAttribute('aria-pressed', String(isCombined));
     modeSplitBtn.setAttribute('aria-pressed', String(!isCombined));
@@ -546,7 +534,7 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
       const option = document.createElement('option');
       option.value = String(dist);
       if (targetDist === null || targetDist === undefined) {
-        option.textContent = `${dist} ${fromUnit} (no ${state.toCourse} equivalent)`;
+        option.textContent = `${dist} ${fromUnit} (${interpolate(i18n.noTargetEquivalent, { course: state.toCourse })})`;
       } else if (targetDist !== dist) {
         option.textContent = `${dist} ${fromUnit} (→ ${targetDist} ${toUnit})`;
       } else {
@@ -558,23 +546,33 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
 
     const activeRule = findEventRule(state.stroke, state.fromCourse, state.distance);
     const activeTarget = activeRule?.distances[state.toCourse];
-    const strokeName = STROKES[state.stroke].name;
+    const strokeName = i18n.strokes[state.stroke].name;
 
     if (activeTarget === null || activeTarget === undefined) {
-      mappingHint.textContent = `No standard ${state.toCourse} equivalent for ${state.distance}${fromUnit} ${strokeName}.`;
+      mappingHint.textContent = interpolate(i18n.noTargetEquivalent, { course: state.toCourse });
     } else if (state.fromCourse === state.toCourse) {
-      mappingHint.textContent = 'Select a different destination course to convert.';
+      mappingHint.textContent = i18n.sameCourseHint;
     } else if (activeTarget !== state.distance) {
-      mappingHint.textContent = `Maps to ${activeTarget}${toUnit} ${strokeName} in ${state.toCourse}.`;
+      mappingHint.textContent = interpolate(i18n.mapsToHint, {
+        dist: activeTarget,
+        unit: toUnit,
+        stroke: strokeName,
+        course: state.toCourse,
+      });
     } else {
-      mappingHint.textContent = `Standard ${state.distance}${fromUnit} ${strokeName} maps to ${activeTarget}${toUnit} ${strokeName}.`;
+      mappingHint.textContent = interpolate(i18n.standardMapsHint, {
+        fromDist: state.distance,
+        fromUnit,
+        toDist: activeTarget,
+        toUnit,
+        stroke: strokeName,
+      });
     }
   }
 
   function updateConversion(): void {
     const rawTime = state.inputMode === 'combined' ? timeInput.value : buildTimeStringFromSplit();
     state.timeInput = rawTime;
-
     resultCourseBadge.textContent = `${state.fromCourse} → ${state.toCourse}`;
 
     const result = convertSwimTime({
@@ -587,16 +585,17 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
     lastResult = result;
 
     if (!result.ok) {
+      const msg = localizedErrorMessage(result);
       if (result.reason === 'VALIDATION' || result.reason === 'CONVERSION_DOMAIN') {
-        timeError.textContent = result.message;
+        timeError.textContent = msg;
         timeError.classList.remove('hidden');
-        unavailableTitle.textContent = 'Enter a Valid Swimming Time';
+        unavailableTitle.textContent = i18n.invalidTimeTitle;
       } else {
         timeError.textContent = '';
         timeError.classList.add('hidden');
-        unavailableTitle.textContent = 'Conversion Unavailable';
+        unavailableTitle.textContent = i18n.unavailableTitle;
       }
-      unavailableMessage.textContent = result.message;
+      unavailableMessage.textContent = msg;
       resultSuccess.classList.add('hidden');
       resultUnavailable.classList.remove('hidden');
       return;
@@ -607,20 +606,37 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
     resultUnavailable.classList.add('hidden');
     resultSuccess.classList.remove('hidden');
 
-    resultEventTo.textContent = `${result.eventLabelTo} · ${result.toCourse.name}`;
-    resultTime.textContent = result.convertedTime.formatted;
-    const turnWord = result.convertedTurns === 1 ? 'turn' : 'turns';
-    resultPaceSummary.textContent = `Pace: ${result.convertedPacePer100.formatted} / 100${result.toCourse.poolLengthUnit} · ${result.convertedTurns} ${turnWord} (${result.toCourse.poolLengthLabel} pool)`;
+    const strokeName = i18n.strokes[result.stroke.id].name;
+    const toCourseInfo = i18n.courses[result.toCourse.id];
+    const fromEvent = `${result.fromDistance}${result.fromCourse.poolLengthUnit} ${strokeName}`;
+    const toEvent = `${result.toDistance}${result.toCourse.poolLengthUnit} ${strokeName}`;
 
-    detailOriginal.textContent = `${result.inputTime.formatted} · ${result.eventLabelFrom} (${result.fromCourse.id})`;
-    detailMapping.textContent = `${result.fromDistance}${result.fromCourse.poolLengthUnit} → ${result.toDistance}${result.toCourse.poolLengthUnit} ${result.stroke.name}`;
+    resultEventTo.textContent = `${toEvent} · ${toCourseInfo.name}`;
+    resultTime.textContent = result.convertedTime.formatted;
+    const turnWord = result.convertedTurns === 1 ? i18n.turnSingular : i18n.turnPlural;
+    resultPaceSummary.textContent = `${i18n.paceLabel}: ${result.convertedPacePer100.formatted} / 100${result.toCourse.poolLengthUnit} · ${result.convertedTurns} ${turnWord} (${toCourseInfo.poolLengthLabel})`;
+
+    detailOriginal.textContent = `${result.inputTime.formatted} · ${fromEvent} (${result.fromCourse.id})`;
+    detailMapping.textContent = `${result.fromDistance}${result.fromCourse.poolLengthUnit} → ${result.toDistance}${result.toCourse.poolLengthUnit} ${strokeName}`;
     detailPace.textContent = `${result.inputPacePer100.formatted}/${result.fromCourse.poolLengthUnit} → ${result.convertedPacePer100.formatted}/${result.toCourse.poolLengthUnit}`;
-    const inTurnWord = result.inputTurns === 1 ? 'turn' : 'turns';
+    const inTurnWord = result.inputTurns === 1 ? i18n.turnSingular : i18n.turnPlural;
     detailTurns.textContent = `${result.inputTurns} ${inTurnWord} → ${result.convertedTurns} ${turnWord}`;
     detailFormula.textContent = result.formulaDescription;
 
     detailNotes.innerHTML = '';
-    for (const note of result.notes) {
+    const notes = [i18n.noteBenchmark];
+    if (result.isEquivalentDistanceChange) {
+      notes.push(interpolate(i18n.noteDistanceMap, { fromEvent, toEvent }));
+    }
+    if (result.fromCourse.id !== result.toCourse.id && (result.fromCourse.id === 'LCM' || result.toCourse.id === 'LCM')) {
+      notes.push(
+        interpolate(i18n.noteTurnIncrement, {
+          inc: result.fIncrementSeconds.toFixed(2),
+          stroke: strokeName,
+        })
+      );
+    }
+    for (const note of notes) {
       const li = document.createElement('li');
       li.textContent = note;
       detailNotes.appendChild(li);
@@ -631,18 +647,17 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
     if (copyTimer) window.clearTimeout(copyTimer);
     try {
       await navigator.clipboard.writeText(text);
-      labelEl.textContent = 'Copied';
+      labelEl.textContent = i18n.copiedLabel;
       copyFeedback.textContent = message;
       copyTimer = window.setTimeout(() => {
         labelEl.textContent = defaultText;
         copyFeedback.textContent = '';
       }, 2200);
     } catch {
-      copyFeedback.textContent = 'Clipboard unavailable in this browser context. Select and copy manually.';
+      copyFeedback.textContent = i18n.clipboardFallback;
     }
   }
 
-  // Event listeners
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     updateConversion();
@@ -650,7 +665,6 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
 
   modeCombinedBtn.addEventListener('click', () => setInputMode('combined'));
   modeSplitBtn.addEventListener('click', () => setInputMode('split'));
-
   timeInput.addEventListener('input', updateConversion);
   splitMinutes.addEventListener('input', updateConversion);
   splitSeconds.addEventListener('input', updateConversion);
@@ -661,9 +675,7 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
     state.fromCourse = fromCourseSelect.value as Course;
     const rule = findEventRule(state.stroke, prevFrom, state.distance);
     const mapped = rule?.distances[state.fromCourse];
-    if (mapped !== null && mapped !== undefined) {
-      state.distance = mapped;
-    }
+    if (mapped !== null && mapped !== undefined) state.distance = mapped;
     syncDistanceOptions();
     updateConversion();
   });
@@ -679,16 +691,11 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
     const prevTo = state.toCourse;
     const rule = findEventRule(state.stroke, prevFrom, state.distance);
     const mapped = rule?.distances[prevTo];
-
     state.fromCourse = prevTo;
     state.toCourse = prevFrom;
     fromCourseSelect.value = state.fromCourse;
     toCourseSelect.value = state.toCourse;
-
-    if (mapped !== null && mapped !== undefined) {
-      state.distance = mapped;
-    }
-
+    if (mapped !== null && mapped !== undefined) state.distance = mapped;
     syncDistanceOptions();
     updateConversion();
   });
@@ -729,8 +736,8 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
     void copyText(
       lastResult.convertedTime.formatted,
       copyTimeLabel,
-      'Copy Time',
-      `Copied ${lastResult.convertedTime.formatted} to clipboard.`
+      i18n.copyTimeBtn,
+      interpolate(i18n.copiedTimeMsg, { time: lastResult.convertedTime.formatted })
     );
   });
 
@@ -739,12 +746,11 @@ import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
     void copyText(
       formatConversionSummary(lastResult),
       copySummaryLabel,
-      'Copy Summary',
-      'Copied full conversion summary to clipboard.'
+      i18n.copySummaryBtn,
+      i18n.copiedSummaryMsg
     );
   });
 
-  // Initialize
   syncStrokeButtons();
   syncDistanceOptions();
   updateConversion();

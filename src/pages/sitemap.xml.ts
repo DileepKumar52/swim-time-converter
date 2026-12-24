@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
-import { SITEMAP_PATHS, SITE_URL } from '../lib/site.ts';
+import { getAllLocalizedSitemapPaths } from '../lib/i18n/config.ts';
+import { SITE_URL } from '../lib/site.ts';
 
 export const GET: APIRoute = ({ site }) => {
   const base = site?.toString().replace(/\/$/, '') ?? SITE_URL;
-  const uniquePaths = Array.from(new Set(SITEMAP_PATHS));
+  const uniquePaths = Array.from(new Set(getAllLocalizedSitemapPaths()));
 
   const urls = uniquePaths
     .map((path) => {

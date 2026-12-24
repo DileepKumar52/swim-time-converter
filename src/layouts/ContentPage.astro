@@ -2,32 +2,52 @@
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Layout from './Layout.astro';
+import { DEFAULT_LOCALE, localizePath, type Locale } from '../lib/i18n/config.ts';
+import { getTranslations } from '../lib/i18n/index.ts';
 import { SITE_NAME } from '../lib/site.ts';
 
 interface Props {
+  locale?: Locale;
   title: string;
   description: string;
   eyebrow: string;
   heading: string;
   lead: string;
-  canonicalPath: string;
+  basePath: string;
 }
 
-const { title, description, eyebrow, heading, lead, canonicalPath } = Astro.props;
+const {
+  locale = DEFAULT_LOCALE,
+  title,
+  description,
+  eyebrow,
+  heading,
+  lead,
+  basePath,
+} = Astro.props;
+
+const t = getTranslations(locale);
+const homeUrl = localizePath('/', locale);
 ---
 
-<Layout title={`${title} — ${SITE_NAME}`} description={description} canonicalPath={canonicalPath}>
-  <Header />
+<Layout
+  locale={locale}
+  title={`${title} — ${SITE_NAME}`}
+  description={description}
+  basePath={basePath}
+  canonicalPath={localizePath(basePath, locale)}
+>
+  <Header locale={locale} />
 
   <main id="main-content" class="flex-1">
     <div id="top" class="border-b border-hairline bg-canvas-elevated">
       <div class="mx-auto max-w-[880px] px-4 pt-8 pb-7 sm:px-6 sm:pt-12 sm:pb-9">
         <a
-          href="/"
+          href={homeUrl}
           class="inline-flex items-center gap-1.5 rounded-[6px] border border-hairline bg-canvas px-2.5 py-1 text-xs font-medium text-body transition-colors hover:border-hairline-strong hover:bg-surface-hover hover:text-ink focus-ring"
         >
           <span aria-hidden="true">←</span>
-          <span>Back to Calculator</span>
+          <span>{t.nav.backToCalculator}</span>
         </a>
         <p class="mono-eyebrow mt-5 text-mute">{eyebrow}</p>
         <h1 class="mt-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] text-ink sm:text-[38px]">
@@ -46,20 +66,18 @@ const { title, description, eyebrow, heading, lead, canonicalPath } = Astro.prop
 
       <div class="mt-12 rounded-[12px] border border-hairline-strong bg-canvas-elevated p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
         <div>
-          <p class="text-sm font-semibold text-ink">Ready to convert a swim time?</p>
-          <p class="mt-1 text-xs text-body sm:text-sm">
-            Convert between SCY, SCM, and LCM across all standard strokes and distances.
-          </p>
+          <p class="text-sm font-semibold text-ink">{t.ctaBand.heading}</p>
+          <p class="mt-1 text-xs text-body sm:text-sm">{t.ctaBand.body}</p>
         </div>
         <a
-          href="/#calculator"
+          href={`${homeUrl}#calculator`}
           class="mt-4 inline-flex h-10 shrink-0 items-center justify-center rounded-full border border-primary bg-primary px-5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover focus-ring sm:mt-0"
         >
-          Open Calculator
+          {t.ctaBand.button}
         </a>
       </div>
     </div>
   </main>
 
-  <Footer />
+  <Footer locale={locale} />
 </Layout>

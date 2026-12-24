@@ -1,0 +1,50 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { DEFAULT_LOCALE, type Locale } from '../../lib/i18n/config.ts';
+import { getTranslations } from '../../lib/i18n/index.ts';
+import { CONTACT_EMAIL } from '../../lib/site.ts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const p = getTranslations(locale).contact;
+---
+
+<ContentPage
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  eyebrow={p.eyebrow}
+  heading={p.heading}
+  lead={p.lead}
+  basePath="/contact/"
+>
+  <section class="space-y-3">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.headingMain}</h2>
+    {CONTACT_EMAIL ? (
+      <p>
+        {p.configuredPrefix}{' '}
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          class="font-medium text-ink underline underline-offset-2 hover:text-body focus-ring rounded-[2px]"
+        >
+          {CONTACT_EMAIL}
+        </a>.
+      </p>
+    ) : (
+      <div class="rounded-[10px] border border-hairline-strong bg-canvas-elevated p-5">
+        <p class="text-sm font-semibold text-ink">{p.unconfiguredTitle}</p>
+        <p class="mt-2 text-sm leading-relaxed text-body">{p.unconfiguredBody}</p>
+      </div>
+    )}
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.tipsHeading}</h2>
+    <ul class="list-disc space-y-2 pl-5">
+      {p.tips.map((tip) => <li>{tip}</li>)}
+    </ul>
+  </section>
+</ContentPage>

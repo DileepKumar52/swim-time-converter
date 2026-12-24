@@ -1,105 +1,25 @@
 ---
-interface FaqItem {
-  q: string;
-  a: string;
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n/config.ts';
+import { getTranslations } from '../lib/i18n/index.ts';
+
+interface Props {
+  locale?: Locale;
 }
 
-interface FaqGroup {
-  title: string;
-  items: FaqItem[];
-}
-
-const faqGroups: FaqGroup[] = [
-  {
-    title: 'General Swimming Time Conversion',
-    items: [
-      {
-        q: 'What is a swim time converter?',
-        a: 'A swim time converter is a calculator that translates a swimming race time from one standard pool format—such as Short Course Yards (SCY), Short Course Meters (SCM), or Long Course Meters (LCM)—into an estimated equivalent time in another pool format. It accounts for both measurement-unit differences (yards versus meters) and the competitive impact of turn frequency, helping swimmers, coaches, and parents compare performances across seasons.',
-      },
-      {
-        q: 'How does a swimming time converter work?',
-        a: 'This converter uses the Colorado Time Systems / USA Swimming standard formula rather than a simple distance ratio. First, it applies an event multiplier (1.11 for standard 50, 100, 200, and 400 IM events; 0.8925 for 500y/400m and 1000y/800m Freestyle; 1.02 for 1650y/1500m Freestyle). When converting between a 25-unit short-course pool and a 50-meter long-course pool, it also adds or subtracts a stroke-specific turn increment.',
-      },
-      {
-        q: 'What is the difference between SCY, SCM and LCM?',
-        a: 'SCY (Short Course Yards) uses a 25-yard pool, standard in U.S. high school, NCAA, and winter club meets. SCM (Short Course Meters) uses a 25-meter pool, common internationally and in Masters competition—identical turn counts to SCY for matching race numbers, but about 9.4% longer per length. LCM (Long Course Meters) uses an Olympic-size 50-meter pool with half as many turns, typically yielding the slowest times of the three.',
-      },
-      {
-        q: 'Why are short-course swimming times generally different from long-course times?',
-        a: 'Swimmers travel fastest right after diving in or pushing off a wall, thanks to momentum and low-drag underwater streamlining. Short-course pools provide a wall every 25 yards or 25 meters, giving twice as many push-offs as a 50-meter long-course pool. For example, a 100-meter freestyle in SCM has 3 turns, whereas the same race in LCM has only 1 turn, so LCM times are slower.',
-      },
-    ],
-  },
-  {
-    title: 'Specific Course Conversions',
-    items: [
-      {
-        q: 'How do I convert SCY to LCM?',
-        a: 'Select SCY under Convert From, LCM under Convert To, pick your stroke and distance, and enter your yard time. For standard events (50, 100, 200, and 400 IM), the formula multiplies your time in seconds by 1.11 and adds the stroke’s turn increment. For example, a 50.00 100yd Freestyle becomes (50.00 × 1.11) + 1.60 = 57.10 in LCM.',
-      },
-      {
-        q: 'Can I convert SCM to SCY?',
-        a: 'Yes. Both SCM and SCY are 25-unit short-course pools with the same number of turns for matching distances, so converting SCM to SCY divides your time by the event multiplier without adding a turn increment. For example, a 55.50 100m Freestyle in SCM divides by 1.11 to equal 50.00 in SCY. Distance Freestyle events map back to 500y, 1000y, and 1650y using their specific factors.',
-      },
-      {
-        q: 'How do I convert swimming times from meters to yards?',
-        a: 'Choose either SCM or LCM as the source course and SCY as the destination course. From SCM to SCY, the calculator divides your time by the event multiplier (such as 1.11). From LCM to SCY, it first subtracts the stroke’s turn increment (for instance, 2.00s for 100m Breaststroke) and then divides by the multiplier to produce the equivalent yard time.',
-      },
-      {
-        q: 'How do I convert long-course swimming times to short-course times?',
-        a: 'Set Convert From to LCM and Convert To to either SCM or SCY. Going from LCM to SCM subtracts the stroke’s turn increment directly—for example, a 57.10 100m Freestyle in LCM subtracts 1.60s to equal 55.50 in SCM. Going from LCM to SCY subtracts the turn increment first and then divides by the event factor (1.11 for standard events, 0.8925 for 400m/800m Free, or 1.02 for 1500m Free).',
-      },
-    ],
-  },
-  {
-    title: 'Conversion Accuracy and Standards',
-    items: [
-      {
-        q: 'Are converted swimming times official competition results?',
-        a: 'No. Converted times are mathematical performance equivalencies intended for benchmarking, training goals, and preliminary meet planning. They are never official competition results. Always confirm qualifying standards and whether converted entry times are accepted directly with the meet host or governing body.',
-      },
-      {
-        q: 'Does the USA Swimming time conversion system use different factors for men and women?',
-        a: 'No. The standard Colorado Time Systems / USA Swimming conversion formula implemented in this calculator is gender-neutral. It applies identical multipliers and stroke turn increments regardless of a swimmer’s gender, which is why this tool does not include a separate gender selector.',
-      },
-      {
-        q: 'What is the difference between USA Swimming and ASA swimming time conversion?',
-        a: 'USA Swimming / Colorado Time Systems conversions use fixed event multipliers and linear stroke turn increments to translate primarily between SCY, SCM, and LCM. ASA (now Swim England) conversion tables in the UK focus mainly on SCM and LCM using their own published turn-time tables. This calculator implements the Colorado Time Systems / USA Swimming formula only and does not claim compatibility with ASA or Swim England tables.',
-      },
-      {
-        q: 'Why might my actual race time differ from a converted swimming time?',
-        a: 'Conversion formulas reflect average relationships across large swimmer populations, not individual physiology. Swimmers with explosive flip turns, strong underwater dolphin kicks, or fast breaststroke pullouts often swim relatively faster in SCY than a formula predicts. Conversely, athletes with high sustained surface efficiency often post faster-than-expected LCM times relative to their short-course marks.',
-      },
-    ],
-  },
-  {
-    title: 'Specialized Swimming Questions',
-    items: [
-      {
-        q: 'Can I use a swim time converter for open-water swimming?',
-        a: 'No. This calculator is designed exclusively for controlled pool formats (SCY, SCM, and LCM) and does not support open-water swimming. Open-water times are heavily affected by currents, waves, wind, water temperature, wetsuit use, navigation accuracy, and the complete absence of wall push-offs, making pool conversion formulas unreliable for open-water distances.',
-      },
-      {
-        q: 'Can converted swimming times be used for training goals and competition qualification?',
-        a: 'Converted times are very useful for setting realistic training paces, comparing progress across seasons, and previewing what a short-course swimmer might target in a long-course meet. For official competition qualification, however, rules vary by league and meet—some accept converted entry times for seeding, while championship meets typically require achieved times in the exact competition course.',
-      },
-    ],
-  },
-];
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = getTranslations(locale);
+const f = t.faq;
 ---
 
 <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-20 border-t border-hairline pt-12">
-  <p class="mono-eyebrow text-mute">FAQ</p>
+  <p class="mono-eyebrow text-mute">{f.eyebrow}</p>
   <h2 id="faq-heading" class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-[40px]">
-    Frequently Asked Questions
+    {f.heading}
   </h2>
-  <p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-body sm:text-base">
-    Clear answers on pool courses, standard conversion formulas, accuracy limits, and supported events.
-  </p>
+  <p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-body sm:text-base">{f.lead}</p>
 
   <div class="mt-6 space-y-8">
-    {faqGroups.map((group) => (
+    {f.groups.map((group) => (
       <div>
         <h3 class="mono-eyebrow mb-3 text-mute">{group.title}</h3>
         <div class="divide-y divide-hairline rounded-[12px] border border-hairline bg-canvas-elevated">
@@ -114,9 +34,7 @@ const faqGroups: FaqGroup[] = [
                   +
                 </span>
               </summary>
-              <p class="mt-3 max-w-[72ch] text-sm leading-relaxed text-body">
-                {item.a}
-              </p>
+              <p class="mt-3 max-w-[72ch] text-sm leading-relaxed text-body">{item.a}</p>
             </details>
           ))}
         </div>

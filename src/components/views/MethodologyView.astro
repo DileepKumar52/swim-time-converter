@@ -1,0 +1,120 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { EVENT_MAPPING_RULES, STROKE_LIST } from '../../lib/conversion/data/standards.ts';
+import { DEFAULT_LOCALE, type Locale } from '../../lib/i18n/config.ts';
+import { getTranslations } from '../../lib/i18n/index.ts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = getTranslations(locale);
+const p = t.methodology;
+---
+
+<ContentPage
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  eyebrow={p.eyebrow}
+  heading={p.heading}
+  lead={p.lead}
+  basePath="/methodology/"
+>
+  <section class="space-y-3">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.standardHeading}</h2>
+    <p>{p.standardBody}</p>
+    <p>{p.genderBody}</p>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.formulasHeading}</h2>
+    <p>{p.formulasLead}</p>
+    <div class="overflow-x-auto rounded-[10px] border border-hairline bg-canvas-elevated">
+      <table class="w-full min-w-[440px] border-collapse text-left text-xs sm:text-sm">
+        <thead class="border-b border-hairline bg-hairline-soft">
+          <tr>
+            <th class="px-4 py-3 font-medium text-ink">{p.colDirection}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.colFormula}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline font-mono text-xs sm:text-sm">
+          <tr><td class="px-4 py-2.5 text-ink">SCY → SCM</td><td class="px-4 py-2.5 text-body">T × fFactor</td></tr>
+          <tr><td class="px-4 py-2.5 text-ink">SCM → SCY</td><td class="px-4 py-2.5 text-body">T ÷ fFactor</td></tr>
+          <tr><td class="px-4 py-2.5 text-ink">SCM → LCM</td><td class="px-4 py-2.5 text-body">T + fIncrement</td></tr>
+          <tr><td class="px-4 py-2.5 text-ink">LCM → SCM</td><td class="px-4 py-2.5 text-body">T − fIncrement</td></tr>
+          <tr><td class="px-4 py-2.5 text-ink">SCY → LCM</td><td class="px-4 py-2.5 text-body">(T × fFactor) + fIncrement</td></tr>
+          <tr><td class="px-4 py-2.5 text-ink">LCM → SCY</td><td class="px-4 py-2.5 text-body">(T − fIncrement) ÷ fFactor</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.incrementsHeading}</h2>
+    <p>{p.incrementsLead}</p>
+    <div class="overflow-x-auto rounded-[10px] border border-hairline bg-canvas-elevated">
+      <table class="w-full min-w-[400px] border-collapse text-left text-xs sm:text-sm">
+        <thead class="border-b border-hairline bg-hairline-soft">
+          <tr>
+            <th class="px-4 py-3 font-medium text-ink">{p.colStroke}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.colCode}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.colBaseIncrement}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline">
+          {STROKE_LIST.map((stroke) => (
+            <tr>
+              <td class="px-4 py-2.5 font-medium text-ink">{t.calc.strokes[stroke.id].name}</td>
+              <td class="px-4 py-2.5 font-mono text-xs text-mute">{stroke.id}</td>
+              <td class="px-4 py-2.5 font-mono text-body tabular-nums">{stroke.baseIncrementSeconds.toFixed(2)}s</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.mappingHeading}</h2>
+    <div class="overflow-x-auto rounded-[10px] border border-hairline bg-canvas-elevated">
+      <table class="w-full min-w-[560px] border-collapse text-left text-xs sm:text-sm">
+        <thead class="border-b border-hairline bg-hairline-soft">
+          <tr>
+            <th class="px-4 py-3 font-medium text-ink">{p.colEventId}</th>
+            <th class="px-4 py-3 font-medium text-ink">SCY</th>
+            <th class="px-4 py-3 font-medium text-ink">SCM</th>
+            <th class="px-4 py-3 font-medium text-ink">LCM</th>
+            <th class="px-4 py-3 font-medium text-ink">fFactor</th>
+            <th class="px-4 py-3 font-medium text-ink">fIncrement</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline font-mono text-xs tabular-nums">
+          {EVENT_MAPPING_RULES.map((rule) => (
+            <tr>
+              <td class="px-4 py-2.5 font-medium text-ink">{rule.id}</td>
+              <td class="px-4 py-2.5 text-body">{rule.distances.SCY ?? '—'}</td>
+              <td class="px-4 py-2.5 text-body">{rule.distances.SCM ?? '—'}</td>
+              <td class="px-4 py-2.5 text-body">{rule.distances.LCM ?? p.unavailableLabel}</td>
+              <td class="px-4 py-2.5 text-body">{rule.fFactor}</td>
+              <td class="px-4 py-2.5 text-body">{rule.fIncrementSeconds.toFixed(2)}s</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.otherStandardsHeading}</h2>
+    <p>{p.otherStandardsBody}</p>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.limitsHeading}</h2>
+    <ul class="list-disc space-y-2 pl-5">
+      {p.limitsBullets.map((b) => <li>{b}</li>)}
+    </ul>
+  </section>
+</ContentPage>

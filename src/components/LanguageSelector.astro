@@ -1,0 +1,50 @@
+---
+import {
+  LOCALES,
+  LOCALE_META,
+  PAGE_SLUGS,
+  localizePath,
+  stripLocaleFromPath,
+  type Locale,
+} from '../lib/i18n/config.ts';
+import { getTranslations } from '../lib/i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  currentPath?: string;
+}
+
+const { locale, currentPath = Astro.url.pathname } = Astro.props;
+const t = getTranslations(locale);
+const { basePath } = stripLocaleFromPath(currentPath);
+const targetBase = (PAGE_SLUGS as readonly string[]).includes(basePath) ? basePath : '/';
+---
+
+<div class="inline-flex items-center">
+  <label for="lang-selector" class="sr-only">{t.nav.languageLabel}</label>
+  <select
+    id="lang-selector"
+    aria-label={t.nav.languageLabel}
+    class="h-9 rounded-[6px] border border-hairline bg-canvas-elevated px-2.5 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:text-sm"
+  >
+    {LOCALES.map((loc) => (
+      <option
+        value={localizePath(targetBase, loc)}
+        selected={loc === locale}
+        lang={LOCALE_META[loc].htmlLang}
+      >
+        {LOCALE_META[loc].nativeName}
+      </option>
+    ))}
+  </select>
+</div>
+
+<script>
+  const select = document.getElementById('lang-selector') as HTMLSelectElement | null;
+  select?.addEventListener('change', () => {
+    const nextUrl = select.value;
+    if (nextUrl) {
+      window.location.assign(nextUrl);
+    }
+  });
+</script>

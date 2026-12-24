@@ -1,0 +1,78 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { convertSwimTime } from '../../lib/conversion/engine.ts';
+import { DEFAULT_LOCALE, type Locale } from '../../lib/i18n/config.ts';
+import { getTranslations } from '../../lib/i18n/index.ts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = getTranslations(locale);
+const p = t.howItWorks;
+
+const examples = [
+  convertSwimTime({ timeInput: '50.00', fromCourse: 'SCY', toCourse: 'LCM', stroke: 'FR', distance: 100 }),
+  convertSwimTime({ timeInput: '50.00', fromCourse: 'SCY', toCourse: 'SCM', stroke: 'FR', distance: 100 }),
+  convertSwimTime({ timeInput: '1:00.00', fromCourse: 'SCY', toCourse: 'LCM', stroke: 'BR', distance: 100 }),
+  convertSwimTime({ timeInput: '5:00.00', fromCourse: 'SCY', toCourse: 'LCM', stroke: 'FR', distance: 500 }),
+  convertSwimTime({ timeInput: '16:00.00', fromCourse: 'SCY', toCourse: 'LCM', stroke: 'FR', distance: 1650 }),
+].filter((r): r is Extract<typeof r, { ok: true }> => r.ok);
+---
+
+<ContentPage
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  eyebrow={p.eyebrow}
+  heading={p.heading}
+  lead={p.lead}
+  basePath="/how-it-works/"
+>
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.stepsHeading}</h2>
+    <ol class="space-y-3">
+      {p.steps.map((step) => (
+        <li class="rounded-[10px] border border-hairline bg-canvas-elevated p-4">
+          <p class="text-sm font-semibold text-ink">{step.title}</p>
+          <p class="mt-1 text-sm text-body">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.examplesHeading}</h2>
+    <p>{p.examplesLead}</p>
+    <div class="overflow-x-auto rounded-[10px] border border-hairline bg-canvas-elevated">
+      <table class="w-full min-w-[560px] border-collapse text-left text-xs sm:text-sm">
+        <thead class="border-b border-hairline bg-hairline-soft">
+          <tr>
+            <th class="px-4 py-3 font-medium text-ink">{p.examplesColMapping}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.examplesColOriginal}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.examplesColConverted}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.examplesColFormula}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline">
+          {examples.map((ex) => (
+            <tr>
+              <td class="px-4 py-3 font-medium text-ink">
+                {ex.fromDistance}{ex.fromCourse.poolLengthUnit} {t.calc.strokes[ex.stroke.id].name} ({ex.fromCourse.id}) → {ex.toDistance}{ex.toCourse.poolLengthUnit} ({ex.toCourse.id})
+              </td>
+              <td class="px-4 py-3 font-mono text-body tabular-nums">{ex.inputTime.formatted}</td>
+              <td class="px-4 py-3 font-mono font-semibold text-ink tabular-nums">{ex.convertedTime.formatted}</td>
+              <td class="px-4 py-3 font-mono text-xs text-mute tabular-nums">{ex.formulaDescription}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.paceHeading}</h2>
+    {p.paceParagraphs.map((para) => <p>{para}</p>)}
+  </section>
+</ContentPage>

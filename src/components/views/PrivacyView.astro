@@ -1,0 +1,29 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { DEFAULT_LOCALE, type Locale } from '../../lib/i18n/config.ts';
+import { getTranslations } from '../../lib/i18n/index.ts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const p = getTranslations(locale).privacy;
+---
+
+<ContentPage
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  eyebrow={p.eyebrow}
+  heading={p.heading}
+  lead={p.lead}
+  basePath="/privacy-policy/"
+>
+  {p.sections.map((section, idx) => (
+    <section class:list={['space-y-3', idx > 0 && 'border-t border-hairline pt-7']}>
+      <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{section.heading}</h2>
+      <p>{section.body}</p>
+    </section>
+  ))}
+</ContentPage>

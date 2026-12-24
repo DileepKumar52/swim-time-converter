@@ -1,0 +1,57 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { DEFAULT_LOCALE, type Locale } from '../../lib/i18n/config.ts';
+import { getTranslations } from '../../lib/i18n/index.ts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const p = getTranslations(locale).swimmingCourses;
+---
+
+<ContentPage
+  locale={locale}
+  title={p.title}
+  description={p.description}
+  eyebrow={p.eyebrow}
+  heading={p.heading}
+  lead={p.lead}
+  basePath="/swimming-courses/"
+>
+  <section class="space-y-3">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{p.tableHeading}</h2>
+    <div class="overflow-x-auto rounded-[10px] border border-hairline bg-canvas-elevated">
+      <table class="w-full min-w-[540px] border-collapse text-left text-xs sm:text-sm">
+        <thead class="border-b border-hairline bg-hairline-soft">
+          <tr>
+            <th class="px-4 py-3 font-medium text-ink">{p.colCourse}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.colLength}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.colTurns100}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.colTurns200}</th>
+            <th class="px-4 py-3 font-medium text-ink">{p.colUse}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline">
+          {p.rows.map((row) => (
+            <tr>
+              <td class="px-4 py-3 font-semibold text-ink">{row.course}</td>
+              <td class="px-4 py-3 font-mono text-body tabular-nums">{row.length}</td>
+              <td class="px-4 py-3 font-mono text-body tabular-nums">{row.turns100}</td>
+              <td class="px-4 py-3 font-mono text-body tabular-nums">{row.turns200}</td>
+              <td class="px-4 py-3 text-body">{row.use}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {p.sections.map((section) => (
+    <section class="space-y-3 border-t border-hairline pt-7">
+      <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">{section.heading}</h2>
+      {section.paragraphs.map((para) => <p>{para}</p>)}
+    </section>
+  ))}
+</ContentPage>

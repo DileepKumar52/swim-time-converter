@@ -1,12 +1,30 @@
 ---
-import { HEADER_NAV } from '../lib/site.ts';
+import LanguageSelector from './LanguageSelector.astro';
+import { DEFAULT_LOCALE, localizePath, type Locale } from '../lib/i18n/config.ts';
+import { getTranslations } from '../lib/i18n/index.ts';
+import { SITE_NAME } from '../lib/site.ts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = getTranslations(locale);
+const homeUrl = localizePath('/', locale);
+
+const navItems = [
+  { label: t.nav.calculator, href: `${homeUrl}#calculator` },
+  { label: t.nav.courses, href: localizePath('/swimming-courses/', locale) },
+  { label: t.nav.methodology, href: localizePath('/methodology/', locale) },
+  { label: t.nav.faq, href: `${homeUrl}#faq` },
+];
 ---
 
 <header class="sticky top-0 z-30 border-b border-hairline bg-header backdrop-blur-xs">
-  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
     <a
-      href="/"
-      class="inline-flex min-w-0 items-center gap-2.5 rounded-[6px] py-1 text-ink transition-opacity hover:opacity-80 focus-ring"
+      href={homeUrl}
+      class="inline-flex min-w-0 items-center gap-2 rounded-[6px] py-1 text-ink transition-opacity hover:opacity-80 focus-ring sm:gap-2.5"
     >
       <span
         class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-primary bg-primary text-on-primary"
@@ -20,13 +38,13 @@ import { HEADER_NAV } from '../lib/site.ts';
         </svg>
       </span>
       <span class="truncate text-sm font-semibold tracking-[-0.02em]" translate="no">
-        Swim Time Converter
+        {SITE_NAME}
       </span>
     </a>
 
-    <div class="flex items-center gap-2 sm:gap-3">
-      <nav aria-label="Page sections" class="hidden items-center gap-1 sm:flex">
-        {HEADER_NAV.map((item) => (
+    <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+      <nav aria-label={t.nav.pageSectionsLabel} class="hidden items-center gap-1 md:flex">
+        {navItems.map((item) => (
           <a
             href={item.href}
             class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
@@ -36,15 +54,18 @@ import { HEADER_NAV } from '../lib/site.ts';
         ))}
       </nav>
 
+      <LanguageSelector locale={locale} />
+
       <button
         type="button"
         id="theme-toggle-btn"
-        aria-label="Switch to dark theme"
-        title="Switch to dark theme"
+        aria-label={t.nav.switchToDark}
+        title={t.nav.switchToDark}
+        data-label-dark={t.nav.switchToDark}
+        data-label-light={t.nav.switchToLight}
         aria-pressed="false"
         class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring"
       >
-        <!-- Moon icon (shown in light mode to switch to dark) -->
         <svg
           data-icon="moon"
           viewBox="0 0 24 24"
@@ -58,7 +79,6 @@ import { HEADER_NAV } from '../lib/site.ts';
         >
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
-        <!-- Sun icon (shown in dark mode to switch to light) -->
         <svg
           data-icon="sun"
           viewBox="0 0 24 24"
@@ -81,13 +101,6 @@ import { HEADER_NAV } from '../lib/site.ts';
           <path d="m19.07 4.93-1.41 1.41" />
         </svg>
       </button>
-
-      <a
-        href="/#calculator"
-        class="inline-flex h-9 shrink-0 items-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-sm font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:hidden"
-      >
-        Convert
-      </a>
     </div>
   </div>
 </header>
@@ -106,7 +119,9 @@ import { HEADER_NAV } from '../lib/site.ts';
     }
 
     if (toggleBtn) {
-      const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+      const label = isDark
+        ? toggleBtn.dataset.labelLight ?? 'Switch to light theme'
+        : toggleBtn.dataset.labelDark ?? 'Switch to dark theme';
       toggleBtn.setAttribute('aria-label', label);
       toggleBtn.setAttribute('title', label);
       toggleBtn.setAttribute('aria-pressed', String(isDark));
@@ -115,9 +130,7 @@ import { HEADER_NAV } from '../lib/site.ts';
     if (persist) {
       try {
         localStorage.setItem(STORAGE_KEY, theme);
-      } catch {
-        // Ignore storage errors (private browsing, quota, etc.)
-      }
+      } catch {}
     }
   }
 
@@ -125,24 +138,18 @@ import { HEADER_NAV } from '../lib/site.ts';
     return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
   }
 
-  // Sync button ARIA state with the theme applied by the inline head script
   applyTheme(currentTheme(), false);
 
   toggleBtn?.addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    applyTheme(next, true);
+    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
   });
 
-  // Follow OS preference changes only when the user has not explicitly saved a choice
   if (typeof window.matchMedia === 'function') {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    media.addEventListener('change', (event) => {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
       let saved: string | null = null;
       try {
         saved = localStorage.getItem(STORAGE_KEY);
-      } catch {
-        saved = null;
-      }
+      } catch {}
       if (saved !== 'dark' && saved !== 'light') {
         applyTheme(event.matches ? 'dark' : 'light', false);
       }

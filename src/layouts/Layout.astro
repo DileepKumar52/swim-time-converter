@@ -1,41 +1,65 @@
 ---
 import '../styles/global.css';
-import { PRODUCTION_DOMAIN_VERIFIED, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../lib/site.ts';
+import {
+  DEFAULT_LOCALE,
+  LOCALE_META,
+  getAlternateLinks,
+  localizePath,
+  type Locale,
+} from '../lib/i18n/config.ts';
+import { getTranslations } from '../lib/i18n/index.ts';
+import { PRODUCTION_DOMAIN_VERIFIED, SITE_NAME, SITE_URL } from '../lib/site.ts';
 
 interface Props {
+  locale?: Locale;
   title?: string;
   description?: string;
   canonicalPath?: string;
+  basePath?: string;
   robots?: string;
 }
 
 const {
-  title = `${SITE_NAME} — SCY, SCM & LCM`,
-  description = SITE_DESCRIPTION,
-  canonicalPath = Astro.url.pathname,
+  locale = DEFAULT_LOCALE,
+  title,
+  description,
+  canonicalPath,
+  basePath = '/',
   robots = 'index, follow',
 } = Astro.props;
 
+const t = getTranslations(locale);
+const resolvedTitle = title ?? t.home.metaTitle;
+const resolvedDescription = description ?? t.home.metaDescription;
+const resolvedCanonicalPath = canonicalPath ?? localizePath(basePath, locale);
+
 const base = Astro.site?.toString().replace(/\/$/, '') ?? SITE_URL;
-const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const normalizedPath = resolvedCanonicalPath.startsWith('/')
+  ? resolvedCanonicalPath
+  : `/${resolvedCanonicalPath}`;
 const canonicalUrl = new URL(normalizedPath, `${base}/`).toString();
 const emitCanonical = !robots.includes('noindex') && PRODUCTION_DOMAIN_VERIFIED;
+const alternates = emitCanonical ? getAlternateLinks(basePath, base) : [];
+const htmlLang = LOCALE_META[locale].htmlLang;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fafafa" />
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     <meta name="robots" content={robots} />
     {emitCanonical && <link rel="canonical" href={canonicalUrl} />}
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDescription} />
     {emitCanonical && <meta property="og:url" content={canonicalUrl} />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -50,7 +74,7 @@ const emitCanonical = !robots.includes('noindex') && PRODUCTION_DOMAIN_VERIFIED;
       href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <title>{title}</title>
+    <title>{resolvedTitle}</title>
     <script is:inline>
       (function () {
         const storageKey = 'swim-converter-theme';
@@ -81,7 +105,7 @@ const emitCanonical = !robots.includes('noindex') && PRODUCTION_DOMAIN_VERIFIED;
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[6px] focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-on-primary focus-ring"
     >
-      Skip to main content
+      {t.nav.skipToContent}
     </a>
     <slot />
   </body>

@@ -1,188 +1,134 @@
 ---
 import { STROKES } from '../lib/conversion/data/standards.ts';
 import { convertSwimTime } from '../lib/conversion/engine.ts';
+import { DEFAULT_LOCALE, localizePath, type Locale } from '../lib/i18n/config.ts';
+import { getTranslations } from '../lib/i18n/index.ts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = getTranslations(locale);
+const h = t.home;
 
 const strokeRows = [
   {
     stroke: STROKES.FR,
-    distances: '50, 100, 200 (all); 500y ↔ 400m, 1000y ↔ 800m, 1650y ↔ 1500m',
     example: convertSwimTime({ timeInput: '50.00', fromCourse: 'SCY', toCourse: 'LCM', stroke: 'FR', distance: 100 }),
   },
   {
     stroke: STROKES.BK,
-    distances: '50, 100, 200 (all courses)',
     example: convertSwimTime({ timeInput: '1:00.00', fromCourse: 'SCY', toCourse: 'LCM', stroke: 'BK', distance: 100 }),
   },
   {
     stroke: STROKES.BR,
-    distances: '50, 100, 200 (all courses)',
     example: convertSwimTime({ timeInput: '1:00.00', fromCourse: 'SCY', toCourse: 'LCM', stroke: 'BR', distance: 100 }),
   },
   {
     stroke: STROKES.FL,
-    distances: '50, 100, 200 (all courses)',
     example: convertSwimTime({ timeInput: '25.00', fromCourse: 'SCY', toCourse: 'LCM', stroke: 'FL', distance: 50 }),
   },
   {
     stroke: STROKES.IM,
-    distances: '100 (SCY ↔ SCM only); 200 & 400 (all courses)',
     example: convertSwimTime({ timeInput: '2:00.00', fromCourse: 'SCY', toCourse: 'LCM', stroke: 'IM', distance: 200 }),
   },
 ];
 ---
 
 <section id="how-to-use" aria-labelledby="how-to-use-heading" class="scroll-mt-20 border-t border-hairline pt-12">
-  <p class="mono-eyebrow text-mute">Step by Step</p>
+  <p class="mono-eyebrow text-mute">{h.howToEyebrow}</p>
   <h2 id="how-to-use-heading" class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-[40px]">
-    How to Use the Swim Time Converter
+    {h.howToH2}
   </h2>
-  <p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-body sm:text-base">
-    Follow four quick steps to convert a race time between yards and meters or between short-course and long-course pools.
-  </p>
+  <p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-body sm:text-base">{h.howToLead}</p>
 
   <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    <li class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
-      <span class="font-mono text-xs font-medium text-mute">01</span>
-      <h3 class="mt-2 text-sm font-semibold text-ink">Enter Swimming Time</h3>
-      <p class="mt-1.5 text-sm leading-relaxed text-body">
-        Type in <span class="font-mono text-xs text-ink">mm:ss.hh</span> format (e.g., <span class="font-mono text-xs text-ink">59.82</span> or <span class="font-mono text-xs text-ink">1:05.30</span>) or switch to separate Min / Sec / .hh fields.
-      </p>
-    </li>
-    <li class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
-      <span class="font-mono text-xs font-medium text-mute">02</span>
-      <h3 class="mt-2 text-sm font-semibold text-ink">Pick Courses</h3>
-      <p class="mt-1.5 text-sm leading-relaxed text-body">
-        Select <strong>Convert From</strong> and <strong>Convert To</strong> (SCY, SCM, or LCM). Click the swap button to reverse direction anytime.
-      </p>
-    </li>
-    <li class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
-      <span class="font-mono text-xs font-medium text-mute">03</span>
-      <h3 class="mt-2 text-sm font-semibold text-ink">Select Stroke &amp; Event</h3>
-      <p class="mt-1.5 text-sm leading-relaxed text-body">
-        Choose your stroke and distance. Compatible events update automatically, and unavailable mappings are clearly flagged.
-      </p>
-    </li>
-    <li class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
-      <span class="font-mono text-xs font-medium text-mute">04</span>
-      <h3 class="mt-2 text-sm font-semibold text-ink">Review &amp; Copy</h3>
-      <p class="mt-1.5 text-sm leading-relaxed text-body">
-        Inspect the converted time, pace per 100, turn difference, and formula. Copy the time or complete summary in one click.
-      </p>
-    </li>
+    {h.steps.map((step, i) => (
+      <li class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
+        <span class="font-mono text-xs font-medium text-mute">0{i + 1}</span>
+        <h3 class="mt-2 text-sm font-semibold text-ink">{step.title}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-body">{step.body}</p>
+      </li>
+    ))}
   </ol>
 
   <p class="mt-4 text-sm text-body">
-    Need worked examples for sprint and distance events? Read the full{' '}
-    <a href="/how-it-works/" class="font-medium text-ink underline underline-offset-2 hover:text-body focus-ring rounded-[2px]">
-      How It Works guide
+    {h.howToMoreLinkPrefix}{' '}
+    <a href={localizePath('/how-it-works/', locale)} class="font-medium text-ink underline underline-offset-2 hover:text-body focus-ring rounded-[2px]">
+      {h.howToMoreLinkText}
     </a>.
   </p>
 </section>
 
 <section id="conversion-overview" aria-labelledby="conversion-overview-heading" class="scroll-mt-20 border-t border-hairline pt-12">
-  <p class="mono-eyebrow text-mute">Methodology</p>
+  <p class="mono-eyebrow text-mute">{h.overviewEyebrow}</p>
   <h2 id="conversion-overview-heading" class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-[40px]">
-    Understanding Swimming Course Conversions
+    {h.overviewH2}
   </h2>
   <div class="mt-4 max-w-[70ch] space-y-3 text-sm leading-relaxed text-body sm:text-base">
+    <p>{h.overviewP1}</p>
+    <p>{h.overviewP2}</p>
     <p>
-      A swimming time converter translates a performance from one competition pool format into an equivalent time in another. Swimmers and coaches use course conversions to compare seasonal results, plan target splits, and estimate entry times when switching between winter yard meets and summer long-course meets.
-    </p>
-    <p>
-      Because every wall push-off delivers a brief burst of underwater speed, converting strictly by physical distance (100 yards = 91.44 meters) underestimates how much turns influence race speed. This calculator uses the gender-neutral <strong>Colorado Time Systems / USA Swimming</strong> standard formula: a course multiplier (<span class="font-mono text-xs text-ink">1.11</span> for standard 50/100/200/400&nbsp;IM events, <span class="font-mono text-xs text-ink">0.8925</span> for 500y/400m and 1000y/800m Free, and <span class="font-mono text-xs text-ink">1.02</span> for 1650y/1500m Free) paired with stroke-specific turn increments when crossing between 25-unit and 50-meter pools.
-    </p>
-    <p>
-      Inspect every coefficient, event mapping rule, and limitation in our{' '}
-      <a href="/methodology/" class="font-medium text-ink underline underline-offset-2 hover:text-body focus-ring rounded-[2px]">
-        Conversion Methodology documentation
+      {h.overviewLinkPrefix}{' '}
+      <a href={localizePath('/methodology/', locale)} class="font-medium text-ink underline underline-offset-2 hover:text-body focus-ring rounded-[2px]">
+        {h.overviewLinkText}
       </a>.
     </p>
   </div>
 </section>
 
 <section id="courses" aria-labelledby="courses-heading" class="scroll-mt-20 border-t border-hairline pt-12">
-  <p class="mono-eyebrow text-mute">Pool Standards</p>
+  <p class="mono-eyebrow text-mute">{h.coursesEyebrow}</p>
   <h2 id="courses-heading" class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-[40px]">
-    SCY vs SCM vs LCM: What’s the Difference?
+    {h.coursesH2}
   </h2>
-  <p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-body sm:text-base">
-    Both pool length and measurement unit determine how many turns you swim and how fast your final clock reads.
-  </p>
+  <p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-body sm:text-base">{h.coursesLead}</p>
 
   <div class="mt-6 grid gap-4 md:grid-cols-3">
-    <article class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
-      <div class="flex items-baseline justify-between gap-2">
-        <span class="font-mono text-xs font-medium text-ink">SCY</span>
-        <span class="font-mono text-xs text-mute">25 yards</span>
-      </div>
-      <h3 class="mt-2 text-base font-semibold tracking-[-0.015em] text-ink">
-        Short Course Yards
-      </h3>
-      <p class="mt-2 text-sm leading-relaxed text-body">
-        Standard across U.S. high schools, NCAA collegiate meets, and winter club competition. Because 25 yards equals 22.86 meters, swimmers cover less distance per length and hit the wall more frequently.
-      </p>
-    </article>
-
-    <article class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
-      <div class="flex items-baseline justify-between gap-2">
-        <span class="font-mono text-xs font-medium text-ink">SCM</span>
-        <span class="font-mono text-xs text-mute">25 meters</span>
-      </div>
-      <h3 class="mt-2 text-base font-semibold tracking-[-0.015em] text-ink">
-        Short Course Meters
-      </h3>
-      <p class="mt-2 text-sm leading-relaxed text-body">
-        Used internationally for short-course championships and Masters meets. Same turn count as SCY for matching race numbers, but each length is roughly 9.4% longer than a yard pool.
-      </p>
-    </article>
-
-    <article class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
-      <div class="flex items-baseline justify-between gap-2">
-        <span class="font-mono text-xs font-medium text-ink">LCM</span>
-        <span class="font-mono text-xs text-mute">50 meters</span>
-      </div>
-      <h3 class="mt-2 text-base font-semibold tracking-[-0.015em] text-ink">
-        Long Course Meters
-      </h3>
-      <p class="mt-2 text-sm leading-relaxed text-body">
-        The Olympic-size pool used at World Championships, the Olympic Games, and summer meets. With half as many turns as short course, LCM times are typically the slowest of the three.
-      </p>
-    </article>
+    {(['SCY', 'SCM', 'LCM'] as const).map((code) => (
+      <article class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
+        <div class="flex items-baseline justify-between gap-2">
+          <span class="font-mono text-xs font-medium text-ink">{code}</span>
+          <span class="font-mono text-xs text-mute">{h.coursesCards[code].lengthLabel}</span>
+        </div>
+        <h3 class="mt-2 text-base font-semibold tracking-[-0.015em] text-ink">{h.coursesCards[code].title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-body">{h.coursesCards[code].body}</p>
+      </article>
+    ))}
   </div>
 
   <p class="mt-4 text-sm text-body">
-    Compare turn counts and yard-to-meter equivalents side by side in our{' '}
-    <a href="/swimming-courses/" class="font-medium text-ink underline underline-offset-2 hover:text-body focus-ring rounded-[2px]">
-      Swimming Courses guide
+    {h.coursesLinkPrefix}{' '}
+    <a href={localizePath('/swimming-courses/', locale)} class="font-medium text-ink underline underline-offset-2 hover:text-body focus-ring rounded-[2px]">
+      {h.coursesLinkText}
     </a>.
   </p>
 </section>
 
 <section id="strokes" aria-labelledby="strokes-heading" class="scroll-mt-20 border-t border-hairline pt-12">
-  <p class="mono-eyebrow text-mute">Supported Events</p>
+  <p class="mono-eyebrow text-mute">{h.strokesEyebrow}</p>
   <h2 id="strokes-heading" class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-[40px]">
-    Swimming Time Conversion Across Different Strokes
+    {h.strokesH2}
   </h2>
-  <p class="mt-2 max-w-[68ch] text-sm leading-relaxed text-body sm:text-base">
-    Turns affect each stroke differently—breaststroke breakouts create larger speed swings between short and long course than backstroke. Each stroke applies its own turn increment per 50 units:
-  </p>
+  <p class="mt-2 max-w-[68ch] text-sm leading-relaxed text-body sm:text-base">{h.strokesLead}</p>
 
   <div class="mt-5 overflow-x-auto rounded-[12px] border border-hairline bg-canvas-elevated">
     <table class="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
       <thead class="border-b border-hairline bg-hairline-soft">
         <tr>
-          <th class="px-4 py-3 font-medium text-ink">Stroke</th>
-          <th class="px-4 py-3 font-medium text-ink">Turn Increment / 50</th>
-          <th class="px-4 py-3 font-medium text-ink">Supported Distances</th>
-          <th class="px-4 py-3 font-medium text-ink">SCY → LCM Example</th>
+          <th class="px-4 py-3 font-medium text-ink">{h.strokesTable.stroke}</th>
+          <th class="px-4 py-3 font-medium text-ink">{h.strokesTable.increment}</th>
+          <th class="px-4 py-3 font-medium text-ink">{h.strokesTable.distances}</th>
+          <th class="px-4 py-3 font-medium text-ink">{h.strokesTable.example}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-hairline">
-        {strokeRows.map(({ stroke, distances, example }) => (
+        {strokeRows.map(({ stroke, example }) => (
           <tr>
-            <td class="px-4 py-3 font-medium text-ink">{stroke.name}</td>
+            <td class="px-4 py-3 font-medium text-ink">{t.calc.strokes[stroke.id].name}</td>
             <td class="px-4 py-3 font-mono text-body tabular-nums">+{stroke.baseIncrementSeconds.toFixed(2)}s</td>
-            <td class="px-4 py-3 text-body">{distances}</td>
+            <td class="px-4 py-3 text-body">{h.strokesTable.distanceNotes[stroke.id]}</td>
             <td class="px-4 py-3 font-mono text-xs text-ink tabular-nums">
               {example.ok ? `${example.inputTime.formatted} → ${example.convertedTime.formatted} (${example.fromDistance}y)` : '—'}
             </td>
@@ -194,22 +140,18 @@ const strokeRows = [
 </section>
 
 <section id="interpreting-results" aria-labelledby="interpreting-results-heading" class="scroll-mt-20 border-t border-hairline pt-12">
-  <p class="mono-eyebrow text-mute">Results Guide</p>
+  <p class="mono-eyebrow text-mute">{h.resultsEyebrow}</p>
   <h2 id="interpreting-results-heading" class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-[40px]">
-    Understanding Your Converted Swimming Time
+    {h.resultsH2}
   </h2>
   <div class="mt-4 grid gap-4 md:grid-cols-2">
     <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
-      <h3 class="text-sm font-semibold text-ink">Pace per 100 &amp; Turn Count</h3>
-      <p class="mt-2 text-sm leading-relaxed text-body">
-        Alongside your converted time, the breakdown panel reports average pace per 100 in the target course’s units (yards for SCY, meters for SCM/LCM) and compares total turns between pools. For events like the 500y Freestyle mapping to the 400m Freestyle, pace units reflect the actual competition distance.
-      </p>
+      <h3 class="text-sm font-semibold text-ink">{h.resultsPaceTitle}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-body">{h.resultsPaceBody}</p>
     </div>
     <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
-      <h3 class="text-sm font-semibold text-ink">Equivalencies, Not Guarantees</h3>
-      <p class="mt-2 text-sm leading-relaxed text-body">
-        Converted times are statistical performance equivalencies—never guaranteed race results or official competition times. Athletes with strong flip turns and underwater kicks often swim relatively faster in short course, while sustained surface-speed specialists frequently perform closer to their marks in long course.
-      </p>
+      <h3 class="text-sm font-semibold text-ink">{h.resultsEquivTitle}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-body">{h.resultsEquivBody}</p>
     </div>
   </div>
 </section>
