@@ -91,6 +91,14 @@ describe('i18n translation dictionaries', () => {
     assert.equal(titles.size, LOCALES.length);
     assert.equal(descs.size, LOCALES.length);
   });
+
+  it('keeps French free of Spanish-typo regressions and preserves CJK scripts', () => {
+    const frBlob = JSON.stringify(TRANSLATIONS.fr);
+    assert.ok(!frBlob.includes('Entrenneurs'), 'Found Spanish typo "Entrenneurs" in fr');
+    assert.ok(!frBlob.includes('subacuatives'), 'Found Spanish typo "subacuatives" in fr');
+    assert.match(TRANSLATIONS.ja.home.heroH1, /[\u3040-\u30ff\u4e00-\u9faf]/);
+    assert.match(TRANSLATIONS.zh.home.heroH1, /[\u4e00-\u9faf]/);
+  });
 });
 
 describe('i18n URL helpers and SEO alternates', () => {

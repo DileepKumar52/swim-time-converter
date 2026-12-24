@@ -25,7 +25,7 @@ const targetBase = (PAGE_SLUGS as readonly string[]).includes(basePath) ? basePa
   <select
     id="lang-selector"
     aria-label={t.nav.languageLabel}
-    class="h-9 rounded-[6px] border border-hairline bg-canvas-elevated px-2.5 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:text-sm"
+    class="h-10 max-w-[140px] rounded-[6px] border border-hairline bg-canvas-elevated px-2.5 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:max-w-none sm:text-sm"
   >
     {LOCALES.map((loc) => (
       <option

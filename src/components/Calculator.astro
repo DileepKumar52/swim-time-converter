@@ -161,7 +161,7 @@ const c = t.calc;
             id="swap-courses-btn"
             aria-label={c.swapAriaLabel}
             title={c.swapAriaLabel}
-            class="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:h-10 sm:w-10 sm:px-0"
+            class="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:h-10 sm:w-10 sm:px-0"
           >
             <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 16l-4-4 4-4" />
@@ -243,14 +243,14 @@ const c = t.calc;
       <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-hairline pt-4">
         <button
           type="submit"
-          class="inline-flex h-10 items-center justify-center rounded-full border border-primary bg-primary px-5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover focus-ring"
+          class="inline-flex h-11 items-center justify-center rounded-full border border-primary bg-primary px-5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover focus-ring sm:h-10"
         >
           {c.convertBtn}
         </button>
         <button
           type="button"
           id="reset-btn"
-          class="inline-flex h-10 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-3.5 text-sm font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring"
+          class="inline-flex h-11 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-3.5 text-sm font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:h-10"
         >
           {c.resetBtn}
         </button>
@@ -294,7 +294,7 @@ const c = t.calc;
           <button
             type="button"
             id="copy-time-btn"
-            class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[6px] border border-primary bg-primary px-3 text-xs font-medium text-on-primary transition-colors hover:bg-primary-hover focus-ring sm:flex-none"
+            class="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-[6px] border border-primary bg-primary px-3 text-xs font-medium text-on-primary transition-colors hover:bg-primary-hover focus-ring sm:h-9 sm:flex-none"
           >
             <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
@@ -305,7 +305,7 @@ const c = t.calc;
           <button
             type="button"
             id="copy-summary-btn"
-            class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:flex-none"
+            class="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:h-9 sm:flex-none"
           >
             <span id="copy-summary-label">{c.copySummaryBtn}</span>
           </button>
@@ -357,7 +357,7 @@ const c = t.calc;
 
 <script>
   import { COURSES, findEventRule, getAvailableDistances } from '../lib/conversion/data/standards.ts';
-  import { convertSwimTime, formatConversionSummary } from '../lib/conversion/engine.ts';
+  import { convertSwimTime } from '../lib/conversion/engine.ts';
   import type { ConversionResult, Course, Stroke } from '../lib/conversion/types.ts';
   import type { TranslationDictionary } from '../lib/i18n/types.ts';
 
@@ -743,12 +743,17 @@ const c = t.calc;
 
   copySummaryBtn.addEventListener('click', () => {
     if (!lastResult || !lastResult.ok) return;
-    void copyText(
-      formatConversionSummary(lastResult),
-      copySummaryLabel,
-      i18n.copySummaryBtn,
-      i18n.copiedSummaryMsg
-    );
+    const strokeName = i18n.strokes[lastResult.stroke.id].name;
+    const fromEvent = `${lastResult.fromDistance}${lastResult.fromCourse.poolLengthUnit} ${strokeName}`;
+    const toEvent = `${lastResult.toDistance}${lastResult.toCourse.poolLengthUnit} ${strokeName}`;
+    const summary = [
+      `${i18n.resultTitle} (${lastResult.methodologyName})`,
+      `${i18n.detailOriginal}: ${lastResult.inputTime.formatted} — ${fromEvent} (${lastResult.fromCourse.id})`,
+      `${i18n.resultEyebrow}: ${lastResult.convertedTime.formatted} — ${toEvent} (${lastResult.toCourse.id})`,
+      `${i18n.detailPace}: ${lastResult.inputPacePer100.formatted}/${lastResult.fromCourse.poolLengthUnit} → ${lastResult.convertedPacePer100.formatted}/${lastResult.toCourse.poolLengthUnit}`,
+      `${i18n.detailFormula}: ${lastResult.formulaDescription}`,
+    ].join('\n');
+    void copyText(summary, copySummaryLabel, i18n.copySummaryBtn, i18n.copiedSummaryMsg);
   });
 
   syncStrokeButtons();

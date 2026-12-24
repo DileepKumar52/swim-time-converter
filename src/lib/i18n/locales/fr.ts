@@ -204,7 +204,7 @@ export const fr: TranslationDictionary = {
           { q: 'Qu’est-ce qu’un convertisseur de temps de natation ?', a: 'C’est un calculateur qui traduit un chrono d’un bassin standard (SCY, SCM ou LCM) vers un temps équivalent estimé dans un autre bassin, en tenant compte de la distance et des virages.' },
           { q: 'Comment fonctionne-t-il ?', a: 'Il applique la formule standard Colorado Time Systems / USA Swimming : un facteur multiplicateur (1.11, 0.8925 ou 1.02 selon la distance) et un incrément de virage spécifique à chaque nage entre petit et grand bassin.' },
           { q: 'Quelle est la différence entre SCY, SCM et LCM ?', a: 'SCY correspond à 25 yards (États-Unis), SCM à 25 mètres (format international petit bassin) et LCM à 50 mètres (bassin olympique avec deux fois moins de virages).' },
-          { q: 'Pourquoi les temps en petit bassin sont-ils plus rapides ?', a: 'Les poussées au mur et les coulées subacuatives offrent une vitesse supérieure à la nage en surface. Un 100 m SCM comporte 3 virages contre 1 seul en LCM.' },
+          { q: 'Pourquoi les temps en petit bassin sont-ils plus rapides ?', a: 'Les poussées au mur et les coulées subaquatiques offrent une vitesse supérieure à la nage en surface. Un 100 m SCM comporte 3 virages contre 1 seul en LCM.' },
         ],
       },
       {
@@ -242,7 +242,7 @@ export const fr: TranslationDictionary = {
     lead: 'Un outil de conversion de temps clair et exécuté côté client, pensé pour les nageurs, entraîneurs et parents.',
     sections: [
       { heading: 'Ce que fait l’outil', paragraphs: ['Swim Time Converter convertit les temps entre SCY, SCM et LCM dans les six directions possibles, directement dans votre navigateur sans compte ni serveur.'] },
-      { heading: 'Pour qui', paragraphs: [], bullets: ['Nageurs comparant leurs chronos entre yards et mètres.', 'Entrenneurs préparant des engagements et allures.', 'Parents découvrant les écarts entre petit et grand bassin.'] },
+      { heading: 'Pour qui', paragraphs: [], bullets: ['Nageurs comparant leurs chronos entre yards et mètres.', 'Entraîneurs préparant des engagements et allures.', 'Parents découvrant les écarts entre petit et grand bassin.'] },
       { heading: 'Transparence', paragraphs: ['Chaque formule, facteur et règle de correspondance est documenté sur la page Méthodologie. Aucune conversion manquante n’est inventée.'] },
       { heading: 'Outil indépendant', paragraphs: ['Projet indépendant non affilié à USA Swimming, World Aquatics ou Colorado Time Systems.'] },
     ],
