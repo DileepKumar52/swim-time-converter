@@ -1,0 +1,50 @@
+---
+const faqs = [
+  {
+    q: 'Why can’t I convert the 100 Individual Medley to LCM?',
+    a: 'The 100 IM requires four 25-unit lengths—one of each stroke (Butterfly, Backstroke, Breaststroke, and Freestyle). Because a Long Course Meters pool is 50 meters long, there is no standard 100 IM event in LCM. You can convert 100 IM between SCY and SCM, or use the 200 IM for LCM comparisons.',
+  },
+  {
+    q: 'Why does the 500 Freestyle map to the 400 Freestyle?',
+    a: 'In U.S. Short Course Yards (SCY), distance freestyle events are 500, 1000, and 1650 yards. In metric pools (SCM and LCM), the standard competition equivalents are 400, 800, and 1500 meters. This converter applies the official distance-adjusted factors (0.8925 for 500/400 and 1000/800; 1.02 for 1650/1500) rather than treating them as identical distances.',
+  },
+  {
+    q: 'Do these conversion factors depend on gender?',
+    a: 'No. The Colorado Time Systems / USA Swimming standard conversion formula is gender-neutral. It uses the same multiplier and stroke turn increments for all swimmers, so no separate gender selector is required.',
+  },
+  {
+    q: 'How are converted times rounded?',
+    a: 'All calculations retain full floating-point precision internally. Displayed times and pace per 100 values are rounded to the nearest hundredth of a second with clean minute/second carry-over (for example, 59.999 displays as 1:00.00 rather than 0:60.00).',
+  },
+  {
+    q: 'Why might my actual race time differ from a converted time?',
+    a: 'Every swimmer responds differently to turns and underwater phases. Athletes with strong flip turns and dolphin kicks often swim relatively faster in SCY than standard formulas predict, while swimmers who excel at sustained surface speed often hold closer times in LCM. Use conversions as benchmarks, not guarantees.',
+  },
+];
+---
+
+<section id="faq" aria-labelledby="faq-heading" class="scroll-mt-20 border-t border-hairline pt-12">
+  <p class="mono-eyebrow text-mute">FAQ</p>
+  <h2 id="faq-heading" class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-[40px]">
+    Frequently Asked Questions
+  </h2>
+
+  <div class="mt-6 divide-y divide-hairline rounded-[12px] border border-hairline bg-canvas-elevated">
+    {faqs.map((item) => (
+      <details class="group px-5 py-4 sm:px-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink transition-colors hover:text-link-deep focus-ring rounded-[4px] sm:text-base [&::-webkit-details-marker]:hidden">
+          <span>{item.q}</span>
+          <span
+            aria-hidden="true"
+            class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-hairline text-xs text-mute transition-transform duration-150 group-open:rotate-45"
+          >
+            +
+          </span>
+        </summary>
+        <p class="mt-3 max-w-[70ch] text-sm leading-relaxed text-body">
+          {item.a}
+        </p>
+      </details>
+    ))}
+  </div>
+</section>

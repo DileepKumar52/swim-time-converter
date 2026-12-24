@@ -1,0 +1,101 @@
+---
+---
+
+<section id="courses" aria-labelledby="courses-heading" class="scroll-mt-20 border-t border-hairline pt-12">
+  <p class="mono-eyebrow text-mute">Pool Standards</p>
+  <h2 id="courses-heading" class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-[40px]">
+    Understanding Swimming Courses
+  </h2>
+  <p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-body sm:text-base">
+    Competitive swimming times are recorded across three pool formats. Both pool length and measurement unit affect race distance, wall frequency, and overall speed.
+  </p>
+
+  <div class="mt-6 grid gap-4 md:grid-cols-3">
+    <article class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
+      <div class="flex items-baseline justify-between gap-2">
+        <span class="font-mono text-xs font-medium text-link">SCY</span>
+        <span class="font-mono text-xs text-mute">25 yards</span>
+      </div>
+      <h3 class="mt-2 text-base font-semibold tracking-[-0.015em] text-ink">
+        Short Course Yards
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-body">
+        Standard across U.S. high schools, NCAA collegiate meets, and winter club competition. Because 25 yards equals 22.86 meters, swimmers cover less distance per length and hit the wall more frequently.
+      </p>
+    </article>
+
+    <article class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
+      <div class="flex items-baseline justify-between gap-2">
+        <span class="font-mono text-xs font-medium text-link">SCM</span>
+        <span class="font-mono text-xs text-mute">25 meters</span>
+      </div>
+      <h3 class="mt-2 text-base font-semibold tracking-[-0.015em] text-ink">
+        Short Course Meters
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-body">
+        Used internationally for short-course championships and Masters meets. Same turn count as SCY for matching race numbers, but each length is roughly 9.4% longer than a yard pool.
+      </p>
+    </article>
+
+    <article class="rounded-[12px] border border-hairline bg-canvas-elevated p-5">
+      <div class="flex items-baseline justify-between gap-2">
+        <span class="font-mono text-xs font-medium text-link">LCM</span>
+        <span class="font-mono text-xs text-mute">50 meters</span>
+      </div>
+      <h3 class="mt-2 text-base font-semibold tracking-[-0.015em] text-ink">
+        Long Course Meters
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-body">
+        The Olympic-size pool used at World Championships, the Olympic Games, and summer meets. With half as many turns as short course, LCM times are typically the slowest of the three.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="methodology" aria-labelledby="methodology-heading" class="scroll-mt-20 border-t border-hairline pt-12">
+  <p class="mono-eyebrow text-mute">Methodology</p>
+  <h2 id="methodology-heading" class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-[40px]">
+    Why Swimming Times Differ
+  </h2>
+
+  <div class="mt-6 grid gap-6 md:grid-cols-2">
+    <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h3 class="text-base font-semibold tracking-[-0.015em] text-ink">
+        Turns, Push-Offs &amp; Physical Distance
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-body">
+        Swimmers travel fastest immediately after diving in or pushing off a wall. Every turn delivers a brief burst of underwater speed that cannot be sustained on the surface. Converting strictly by physical distance (yards to meters) misses the competitive advantage of extra walls—which is why breaststroke and sprint events carry different turn adjustments than backstroke.
+      </p>
+      <p class="mt-3 text-sm leading-relaxed text-body">
+        This converter uses the <strong>Colorado Time Systems / USA Swimming</strong> formula: a base multiplier (<span class="font-mono text-xs">1.11</span> for standard 50/100/200/400&nbsp;IM events, <span class="font-mono text-xs">0.8925</span> for 500/400 and 1000/800 Free, <span class="font-mono text-xs">1.02</span> for 1650/1500 Free) paired with a stroke-specific turn increment when crossing between 25-unit and 50-meter pools.
+      </p>
+    </div>
+
+    <div class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 sm:p-6">
+      <h3 class="text-base font-semibold tracking-[-0.015em] text-ink">
+        How to Use the Calculator
+      </h3>
+      <ol class="mt-3 space-y-2.5 text-sm leading-relaxed text-body">
+        <li class="flex gap-2.5">
+          <span class="font-mono text-xs font-medium text-ink">01</span>
+          <span>Enter your swimming time using <span class="font-mono text-xs">mm:ss.hh</span> or switch to separate Min / Sec / .hh fields.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="font-mono text-xs font-medium text-ink">02</span>
+          <span>Select the original course (SCY, SCM, or LCM) and your destination course.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="font-mono text-xs font-medium text-ink">03</span>
+          <span>Choose the stroke and an event distance valid for your source course.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="font-mono text-xs font-medium text-ink">04</span>
+          <span>Review the converted time, pace per 100, turn difference, and formula used.</span>
+        </li>
+      </ol>
+      <p class="mt-4 rounded-[8px] border border-hairline bg-canvas p-3 text-xs leading-relaxed text-body">
+        <strong class="font-medium text-ink">Conversion Accuracy:</strong> Converted times are performance equivalencies for seeding, meet planning, and benchmarking. They do not guarantee future race results and should not be treated as official competition times.
+      </p>
+    </div>
+  </div>
+</section>

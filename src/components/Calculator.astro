@@ -1,0 +1,751 @@
+---
+import { COURSE_LIST, STROKE_LIST } from '../lib/conversion/data/standards.ts';
+---
+
+<section
+  id="calculator"
+  aria-labelledby="calculator-heading"
+  class="scroll-mt-20"
+>
+  <h2 id="calculator-heading" class="sr-only">Swimming Time Conversion Calculator</h2>
+
+  <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+    <!-- Input Panel -->
+    <form
+      id="swim-converter-form"
+      novalidate
+      class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-7"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
+        <div>
+          <p class="mono-eyebrow text-mute">Input</p>
+          <p class="mt-0.5 text-sm font-medium text-ink">Race Time &amp; Event Details</p>
+        </div>
+        <div
+          role="group"
+          aria-label="Time input mode"
+          class="inline-flex rounded-[6px] border border-hairline bg-canvas p-0.5"
+        >
+          <button
+            type="button"
+            id="mode-combined-btn"
+            aria-pressed="true"
+            class="rounded-[4px] bg-canvas-elevated px-2.5 py-1 text-xs font-medium text-ink shadow-[var(--shadow-whisper)] transition-colors focus-ring"
+          >
+            mm:ss.hh
+          </button>
+          <button
+            type="button"
+            id="mode-split-btn"
+            aria-pressed="false"
+            class="rounded-[4px] px-2.5 py-1 text-xs font-medium text-body transition-colors hover:text-ink focus-ring"
+          >
+            Min / Sec / .hh
+          </button>
+        </div>
+      </div>
+
+      <!-- Time Input -->
+      <div class="mt-5">
+        <div id="combined-time-group">
+          <div class="flex items-baseline justify-between gap-2">
+            <label for="time-input" class="text-sm font-medium tracking-[-0.01em] text-ink">
+              Swimming Time
+            </label>
+            <span class="text-xs text-mute">e.g. 25.45, 1:05.30, 12:45.67</span>
+          </div>
+          <input
+            id="time-input"
+            name="time"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            spellcheck="false"
+            value="50.00"
+            placeholder="1:05.30…"
+            aria-describedby="time-error time-help"
+            class="mt-1.5 h-12 w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3.5 font-mono text-xl font-medium tracking-[-0.02em] text-ink tabular-nums placeholder:text-faint transition-colors hover:border-hairline-strong focus-visible:border-link focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-link/25"
+          />
+          <p id="time-help" class="mt-1.5 text-xs text-mute">
+            Accepts seconds (`25.45`), minutes and seconds (`1:05.30`), or events over 59 minutes (`62:10.40`).
+          </p>
+        </div>
+
+        <div id="split-time-group" class="hidden">
+          <p class="text-sm font-medium tracking-[-0.01em] text-ink">Swimming Time</p>
+          <div class="mt-1.5 grid grid-cols-3 gap-2.5">
+            <div>
+              <label for="split-minutes" class="block text-xs text-mute">Minutes</label>
+              <input
+                id="split-minutes"
+                name="minutes"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                spellcheck="false"
+                value="0"
+                placeholder="0…"
+                aria-describedby="time-error"
+                class="mt-1 h-11 w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3 font-mono text-lg font-medium text-ink tabular-nums placeholder:text-faint transition-colors hover:border-hairline-strong focus-visible:border-link focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-link/25"
+              />
+            </div>
+            <div>
+              <label for="split-seconds" class="block text-xs text-mute">Seconds (00–59)</label>
+              <input
+                id="split-seconds"
+                name="seconds"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                spellcheck="false"
+                value="50"
+                placeholder="05…"
+                aria-describedby="time-error"
+                class="mt-1 h-11 w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3 font-mono text-lg font-medium text-ink tabular-nums placeholder:text-faint transition-colors hover:border-hairline-strong focus-visible:border-link focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-link/25"
+              />
+            </div>
+            <div>
+              <label for="split-hundredths" class="block text-xs text-mute">Hundredths (.00–.99)</label>
+              <input
+                id="split-hundredths"
+                name="hundredths"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                spellcheck="false"
+                value="00"
+                placeholder="30…"
+                aria-describedby="time-error"
+                class="mt-1 h-11 w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3 font-mono text-lg font-medium text-ink tabular-nums placeholder:text-faint transition-colors hover:border-hairline-strong focus-visible:border-link focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-link/25"
+              />
+            </div>
+          </div>
+        </div>
+
+        <p
+          id="time-error"
+          role="alert"
+          aria-live="polite"
+          class="mt-2 hidden rounded-[6px] border border-error/25 bg-error-soft px-3 py-2 text-xs font-medium text-error-deep"
+        ></p>
+      </div>
+
+      <!-- Course Selection + Swap -->
+      <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
+        <div>
+          <label for="from-course" class="block text-sm font-medium tracking-[-0.01em] text-ink">
+            Convert From
+          </label>
+          <select
+            id="from-course"
+            name="fromCourse"
+            class="mt-1.5 h-11 w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-sm font-medium text-ink transition-colors hover:border-hairline-strong focus-ring"
+          >
+            {COURSE_LIST.map((course) => (
+              <option value={course.id} selected={course.id === 'SCY'}>
+                {course.id} — {course.name} ({course.poolLengthLabel})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="flex justify-center sm:pb-0.5">
+          <button
+            type="button"
+            id="swap-courses-btn"
+            aria-label="Swap source and destination courses"
+            title="Swap courses"
+            class="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-hairline-soft focus-ring sm:h-10 sm:w-10 sm:px-0"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 16l-4-4 4-4" />
+              <path d="M3 12h18" />
+              <path d="M17 8l4 4-4 4" />
+            </svg>
+            <span class="sm:hidden">Swap Courses</span>
+          </button>
+        </div>
+
+        <div>
+          <label for="to-course" class="block text-sm font-medium tracking-[-0.01em] text-ink">
+            Convert To
+          </label>
+          <select
+            id="to-course"
+            name="toCourse"
+            class="mt-1.5 h-11 w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-sm font-medium text-ink transition-colors hover:border-hairline-strong focus-ring"
+          >
+            {COURSE_LIST.map((course) => (
+              <option value={course.id} selected={course.id === 'LCM'}>
+                {course.id} — {course.name} ({course.poolLengthLabel})
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <!-- Stroke Selection -->
+      <div class="mt-5">
+        <span class="block text-sm font-medium tracking-[-0.01em] text-ink" id="stroke-label">
+          Stroke
+        </span>
+        <div
+          id="stroke-selector"
+          role="radiogroup"
+          aria-labelledby="stroke-label"
+          class="mt-1.5 flex flex-wrap gap-2"
+        >
+          {STROKE_LIST.map((stroke) => (
+            <button
+              type="button"
+              role="radio"
+              data-stroke={stroke.id}
+              aria-checked={stroke.id === 'FR' ? 'true' : 'false'}
+              class:list={[
+                'h-9 rounded-full border px-3.5 text-sm font-medium transition-colors focus-ring',
+                stroke.id === 'FR'
+                  ? 'border-primary bg-primary text-on-primary'
+                  : 'border-hairline bg-canvas-elevated text-body hover:border-hairline-strong hover:text-ink',
+              ]}
+            >
+              {stroke.name === 'Individual Medley' ? 'IM' : stroke.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Distance / Event Selection -->
+      <div class="mt-5">
+        <label for="distance-select" class="block text-sm font-medium tracking-[-0.01em] text-ink">
+          Event Distance
+        </label>
+        <div class="mt-1.5 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <select
+            id="distance-select"
+            name="distance"
+            class="h-11 w-full rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-sm font-medium text-ink tabular-nums transition-colors hover:border-hairline-strong focus-ring sm:max-w-[240px]"
+          >
+            <option value="50">50 yd</option>
+            <option value="100" selected>100 yd</option>
+            <option value="200">200 yd</option>
+            <option value="500">500 yd (→ 400 m)</option>
+            <option value="1000">1000 yd (→ 800 m)</option>
+            <option value="1650">1650 yd (→ 1500 m)</option>
+          </select>
+          <p id="mapping-hint" class="text-xs text-mute">
+            Standard 100 yd Freestyle maps to 100 m Freestyle.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-hairline pt-4">
+        <button
+          type="submit"
+          class="inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-on-primary transition-colors hover:bg-primary/90 focus-ring"
+        >
+          Convert Time
+        </button>
+        <button
+          type="button"
+          id="reset-btn"
+          class="inline-flex h-10 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated px-3.5 text-sm font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-hairline-soft focus-ring"
+        >
+          Reset
+        </button>
+        <span class="ml-auto hidden text-xs text-mute sm:inline">
+          Updates automatically as you type
+        </span>
+      </div>
+    </form>
+
+    <!-- Results Panel -->
+    <aside
+      aria-labelledby="result-heading"
+      aria-live="polite"
+      class="rounded-[12px] border border-hairline bg-canvas-elevated p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-5"
+    >
+      <div class="flex items-center justify-between gap-2 border-b border-hairline pb-4">
+        <div>
+          <p class="mono-eyebrow text-mute">Converted Result</p>
+          <h3 id="result-heading" class="mt-0.5 text-sm font-medium text-ink">
+            Performance Equivalency
+          </h3>
+        </div>
+        <span
+          id="result-course-badge"
+          class="inline-flex items-center rounded-full border border-hairline bg-hairline-soft px-2.5 py-0.5 font-mono text-xs font-medium text-ink"
+        >
+          SCY → LCM
+        </span>
+      </div>
+
+      <!-- Success State -->
+      <div id="result-success" class="mt-5">
+        <div class="rounded-[10px] border border-hairline bg-canvas px-4 py-5 text-center sm:text-left">
+          <p id="result-event-to" class="text-xs font-medium text-mute">
+            100m Freestyle · Long Course Meters
+          </p>
+          <p
+            id="result-time"
+            class="mt-1 font-mono text-[42px] leading-none font-semibold tracking-[-0.04em] text-ink tabular-nums sm:text-[48px]"
+          >
+            57.10
+          </p>
+          <p id="result-pace-summary" class="mt-2 text-xs text-body tabular-nums">
+            Pace: 57.10 / 100m · 1 turn (50m pool)
+          </p>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            id="copy-time-btn"
+            class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[6px] bg-primary px-3 text-xs font-medium text-on-primary transition-colors hover:bg-primary/90 focus-ring sm:flex-none"
+          >
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copy-time-label">Copy Time</span>
+          </button>
+          <button
+            type="button"
+            id="copy-summary-btn"
+            class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-hairline-soft focus-ring sm:flex-none"
+          >
+            <span id="copy-summary-label">Copy Summary</span>
+          </button>
+        </div>
+
+        <p id="copy-feedback" role="status" aria-live="polite" class="mt-2 min-h-[1rem] text-xs text-link-deep"></p>
+
+        <!-- Result Breakdown Table -->
+        <dl class="mt-3 divide-y divide-hairline border-t border-hairline text-xs">
+          <div class="flex items-center justify-between gap-4 py-2.5">
+            <dt class="text-mute">Original</dt>
+            <dd id="detail-original" class="text-right font-medium text-ink tabular-nums">
+              50.00 · 100yd Freestyle (SCY)
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2.5">
+            <dt class="text-mute">Event Mapping</dt>
+            <dd id="detail-mapping" class="text-right font-medium text-ink">
+              100yd → 100m Freestyle
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2.5">
+            <dt class="text-mute">Pace per 100</dt>
+            <dd id="detail-pace" class="text-right font-medium text-ink tabular-nums">
+              50.00/yd → 57.10/m
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2.5">
+            <dt class="text-mute">Turns</dt>
+            <dd id="detail-turns" class="text-right font-medium text-ink tabular-nums">
+              3 turns → 1 turn
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2.5">
+            <dt class="text-mute">Formula</dt>
+            <dd id="detail-formula" class="text-right font-mono text-ink tabular-nums">
+              (50.00s × 1.11) + 1.60s
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2.5">
+            <dt class="text-mute">Standard</dt>
+            <dd id="detail-source" class="text-right font-medium text-ink">
+              Colorado Time Systems / USA Swimming
+            </dd>
+          </div>
+        </dl>
+
+        <ul id="detail-notes" class="mt-3 space-y-1.5 rounded-[8px] border border-hairline bg-canvas p-3 text-xs leading-relaxed text-body"></ul>
+      </div>
+
+      <!-- Unavailable / Error State -->
+      <div id="result-unavailable" class="mt-5 hidden">
+        <div class="rounded-[10px] border border-warning/40 bg-warning-soft/50 p-4">
+          <p id="unavailable-title" class="text-sm font-semibold text-warning-deep">
+            Conversion Unavailable
+          </p>
+          <p id="unavailable-message" class="mt-1.5 text-xs leading-relaxed text-ink">
+            Select a valid swimming time and supported course combination.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  import {
+    COURSES,
+    STROKES,
+    findEventRule,
+    getAvailableDistances,
+  } from '../lib/conversion/data/standards.ts';
+  import { convertSwimTime, formatConversionSummary } from '../lib/conversion/engine.ts';
+  import type { ConversionResult, Course, Stroke } from '../lib/conversion/types.ts';
+
+  const DEFAULT_STATE = {
+    timeInput: '50.00',
+    fromCourse: 'SCY' as Course,
+    toCourse: 'LCM' as Course,
+    stroke: 'FR' as Stroke,
+    distance: 100,
+    inputMode: 'combined' as 'combined' | 'split',
+  };
+
+  let state = { ...DEFAULT_STATE };
+  let lastResult: ConversionResult | null = null;
+  let copyTimer: number | undefined;
+
+  const form = document.getElementById('swim-converter-form') as HTMLFormElement;
+  const modeCombinedBtn = document.getElementById('mode-combined-btn') as HTMLButtonElement;
+  const modeSplitBtn = document.getElementById('mode-split-btn') as HTMLButtonElement;
+  const combinedGroup = document.getElementById('combined-time-group') as HTMLDivElement;
+  const splitGroup = document.getElementById('split-time-group') as HTMLDivElement;
+  const timeInput = document.getElementById('time-input') as HTMLInputElement;
+  const splitMinutes = document.getElementById('split-minutes') as HTMLInputElement;
+  const splitSeconds = document.getElementById('split-seconds') as HTMLInputElement;
+  const splitHundredths = document.getElementById('split-hundredths') as HTMLInputElement;
+  const timeError = document.getElementById('time-error') as HTMLParagraphElement;
+
+  const fromCourseSelect = document.getElementById('from-course') as HTMLSelectElement;
+  const toCourseSelect = document.getElementById('to-course') as HTMLSelectElement;
+  const swapBtn = document.getElementById('swap-courses-btn') as HTMLButtonElement;
+  const strokeButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('#stroke-selector [data-stroke]')
+  );
+  const distanceSelect = document.getElementById('distance-select') as HTMLSelectElement;
+  const mappingHint = document.getElementById('mapping-hint') as HTMLParagraphElement;
+  const resetBtn = document.getElementById('reset-btn') as HTMLButtonElement;
+
+  const resultCourseBadge = document.getElementById('result-course-badge') as HTMLSpanElement;
+  const resultSuccess = document.getElementById('result-success') as HTMLDivElement;
+  const resultUnavailable = document.getElementById('result-unavailable') as HTMLDivElement;
+  const unavailableTitle = document.getElementById('unavailable-title') as HTMLParagraphElement;
+  const unavailableMessage = document.getElementById('unavailable-message') as HTMLParagraphElement;
+
+  const resultEventTo = document.getElementById('result-event-to') as HTMLParagraphElement;
+  const resultTime = document.getElementById('result-time') as HTMLParagraphElement;
+  const resultPaceSummary = document.getElementById('result-pace-summary') as HTMLParagraphElement;
+
+  const detailOriginal = document.getElementById('detail-original') as HTMLElement;
+  const detailMapping = document.getElementById('detail-mapping') as HTMLElement;
+  const detailPace = document.getElementById('detail-pace') as HTMLElement;
+  const detailTurns = document.getElementById('detail-turns') as HTMLElement;
+  const detailFormula = document.getElementById('detail-formula') as HTMLElement;
+  const detailNotes = document.getElementById('detail-notes') as HTMLUListElement;
+
+  const copyTimeBtn = document.getElementById('copy-time-btn') as HTMLButtonElement;
+  const copyTimeLabel = document.getElementById('copy-time-label') as HTMLSpanElement;
+  const copySummaryBtn = document.getElementById('copy-summary-btn') as HTMLButtonElement;
+  const copySummaryLabel = document.getElementById('copy-summary-label') as HTMLSpanElement;
+  const copyFeedback = document.getElementById('copy-feedback') as HTMLParagraphElement;
+
+  function buildTimeStringFromSplit(): string {
+    const rawMin = splitMinutes.value.trim();
+    const rawSec = splitSeconds.value.trim();
+    const rawHun = splitHundredths.value.trim();
+
+    if (!rawMin && !rawSec && !rawHun) return '';
+    if (rawMin && !/^\d+$/.test(rawMin)) return rawMin;
+    if (rawSec && !/^\d+$/.test(rawSec)) return rawSec;
+    if (rawHun && !/^\d+$/.test(rawHun)) return `.${rawHun}`;
+
+    const minNum = rawMin ? Number(rawMin) : 0;
+    const secStr = rawSec === '' ? '00' : rawSec;
+    const hunStr = rawHun === '' ? '00' : rawHun;
+
+    if (minNum > 0) {
+      return `${minNum}:${secStr.padStart(2, '0')}.${hunStr}`;
+    }
+    return `${secStr}.${hunStr}`;
+  }
+
+  function syncSplitFromCombined(raw: string): void {
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      splitMinutes.value = '';
+      splitSeconds.value = '';
+      splitHundredths.value = '';
+      return;
+    }
+    const colonParts = trimmed.split(':');
+    let m = '0';
+    let rest = colonParts[0] ?? '';
+    if (colonParts.length === 2) {
+      m = colonParts[0] ?? '0';
+      rest = colonParts[1] ?? '';
+    }
+    const dotParts = rest.split('.');
+    splitMinutes.value = m;
+    splitSeconds.value = dotParts[0] ?? '';
+    splitHundredths.value = dotParts[1] ?? '00';
+  }
+
+  function setInputMode(mode: 'combined' | 'split'): void {
+    if (state.inputMode === mode) return;
+    state.inputMode = mode;
+
+    const isCombined = mode === 'combined';
+    modeCombinedBtn.setAttribute('aria-pressed', String(isCombined));
+    modeSplitBtn.setAttribute('aria-pressed', String(!isCombined));
+
+    if (isCombined) {
+      timeInput.value = buildTimeStringFromSplit() || timeInput.value;
+      combinedGroup.classList.remove('hidden');
+      splitGroup.classList.add('hidden');
+      modeCombinedBtn.classList.add('bg-canvas-elevated', 'text-ink', 'shadow-[var(--shadow-whisper)]');
+      modeCombinedBtn.classList.remove('text-body');
+      modeSplitBtn.classList.remove('bg-canvas-elevated', 'text-ink', 'shadow-[var(--shadow-whisper)]');
+      modeSplitBtn.classList.add('text-body');
+    } else {
+      syncSplitFromCombined(timeInput.value);
+      combinedGroup.classList.add('hidden');
+      splitGroup.classList.remove('hidden');
+      modeSplitBtn.classList.add('bg-canvas-elevated', 'text-ink', 'shadow-[var(--shadow-whisper)]');
+      modeSplitBtn.classList.remove('text-body');
+      modeCombinedBtn.classList.remove('bg-canvas-elevated', 'text-ink', 'shadow-[var(--shadow-whisper)]');
+      modeCombinedBtn.classList.add('text-body');
+    }
+    updateConversion();
+  }
+
+  function syncStrokeButtons(): void {
+    for (const btn of strokeButtons) {
+      const isSelected = btn.dataset.stroke === state.stroke;
+      btn.setAttribute('aria-checked', String(isSelected));
+      if (isSelected) {
+        btn.classList.add('border-primary', 'bg-primary', 'text-on-primary');
+        btn.classList.remove('border-hairline', 'bg-canvas-elevated', 'text-body', 'hover:border-hairline-strong', 'hover:text-ink');
+      } else {
+        btn.classList.remove('border-primary', 'bg-primary', 'text-on-primary');
+        btn.classList.add('border-hairline', 'bg-canvas-elevated', 'text-body', 'hover:border-hairline-strong', 'hover:text-ink');
+      }
+    }
+  }
+
+  function syncDistanceOptions(): void {
+    const valid = getAvailableDistances(state.stroke, state.fromCourse);
+    const fromUnit = COURSES[state.fromCourse].poolLengthUnit;
+    const toUnit = COURSES[state.toCourse].poolLengthUnit;
+
+    if (!valid.includes(state.distance)) {
+      const ruleFromPrev = findEventRule(state.stroke, state.toCourse, state.distance);
+      const mapped = ruleFromPrev?.distances[state.fromCourse] ?? null;
+      state.distance = mapped !== null && valid.includes(mapped) ? mapped : valid[0];
+    }
+
+    distanceSelect.innerHTML = '';
+    for (const dist of valid) {
+      const rule = findEventRule(state.stroke, state.fromCourse, dist);
+      const targetDist = rule?.distances[state.toCourse];
+      const option = document.createElement('option');
+      option.value = String(dist);
+      if (targetDist === null || targetDist === undefined) {
+        option.textContent = `${dist} ${fromUnit} (no ${state.toCourse} equivalent)`;
+      } else if (targetDist !== dist) {
+        option.textContent = `${dist} ${fromUnit} (→ ${targetDist} ${toUnit})`;
+      } else {
+        option.textContent = `${dist} ${fromUnit}`;
+      }
+      option.selected = dist === state.distance;
+      distanceSelect.appendChild(option);
+    }
+
+    const activeRule = findEventRule(state.stroke, state.fromCourse, state.distance);
+    const activeTarget = activeRule?.distances[state.toCourse];
+    const strokeName = STROKES[state.stroke].name;
+
+    if (activeTarget === null || activeTarget === undefined) {
+      mappingHint.textContent = `No standard ${state.toCourse} equivalent for ${state.distance}${fromUnit} ${strokeName}.`;
+    } else if (state.fromCourse === state.toCourse) {
+      mappingHint.textContent = 'Select a different destination course to convert.';
+    } else if (activeTarget !== state.distance) {
+      mappingHint.textContent = `Maps to ${activeTarget}${toUnit} ${strokeName} in ${state.toCourse}.`;
+    } else {
+      mappingHint.textContent = `Standard ${state.distance}${fromUnit} ${strokeName} maps to ${activeTarget}${toUnit} ${strokeName}.`;
+    }
+  }
+
+  function updateConversion(): void {
+    const rawTime = state.inputMode === 'combined' ? timeInput.value : buildTimeStringFromSplit();
+    state.timeInput = rawTime;
+
+    resultCourseBadge.textContent = `${state.fromCourse} → ${state.toCourse}`;
+
+    const result = convertSwimTime({
+      timeInput: rawTime,
+      fromCourse: state.fromCourse,
+      toCourse: state.toCourse,
+      stroke: state.stroke,
+      distance: state.distance,
+    });
+    lastResult = result;
+
+    if (!result.ok) {
+      if (result.reason === 'VALIDATION' || result.reason === 'CONVERSION_DOMAIN') {
+        timeError.textContent = result.message;
+        timeError.classList.remove('hidden');
+        unavailableTitle.textContent = 'Enter a Valid Swimming Time';
+      } else {
+        timeError.textContent = '';
+        timeError.classList.add('hidden');
+        unavailableTitle.textContent = 'Conversion Unavailable';
+      }
+      unavailableMessage.textContent = result.message;
+      resultSuccess.classList.add('hidden');
+      resultUnavailable.classList.remove('hidden');
+      return;
+    }
+
+    timeError.textContent = '';
+    timeError.classList.add('hidden');
+    resultUnavailable.classList.add('hidden');
+    resultSuccess.classList.remove('hidden');
+
+    resultEventTo.textContent = `${result.eventLabelTo} · ${result.toCourse.name}`;
+    resultTime.textContent = result.convertedTime.formatted;
+    const turnWord = result.convertedTurns === 1 ? 'turn' : 'turns';
+    resultPaceSummary.textContent = `Pace: ${result.convertedPacePer100.formatted} / 100${result.toCourse.poolLengthUnit} · ${result.convertedTurns} ${turnWord} (${result.toCourse.poolLengthLabel} pool)`;
+
+    detailOriginal.textContent = `${result.inputTime.formatted} · ${result.eventLabelFrom} (${result.fromCourse.id})`;
+    detailMapping.textContent = `${result.fromDistance}${result.fromCourse.poolLengthUnit} → ${result.toDistance}${result.toCourse.poolLengthUnit} ${result.stroke.name}`;
+    detailPace.textContent = `${result.inputPacePer100.formatted}/${result.fromCourse.poolLengthUnit} → ${result.convertedPacePer100.formatted}/${result.toCourse.poolLengthUnit}`;
+    const inTurnWord = result.inputTurns === 1 ? 'turn' : 'turns';
+    detailTurns.textContent = `${result.inputTurns} ${inTurnWord} → ${result.convertedTurns} ${turnWord}`;
+    detailFormula.textContent = result.formulaDescription;
+
+    detailNotes.innerHTML = '';
+    for (const note of result.notes) {
+      const li = document.createElement('li');
+      li.textContent = note;
+      detailNotes.appendChild(li);
+    }
+  }
+
+  async function copyText(text: string, labelEl: HTMLSpanElement, defaultText: string, message: string): Promise<void> {
+    if (copyTimer) window.clearTimeout(copyTimer);
+    try {
+      await navigator.clipboard.writeText(text);
+      labelEl.textContent = 'Copied';
+      copyFeedback.textContent = message;
+      copyTimer = window.setTimeout(() => {
+        labelEl.textContent = defaultText;
+        copyFeedback.textContent = '';
+      }, 2200);
+    } catch {
+      copyFeedback.textContent = 'Clipboard unavailable in this browser context. Select and copy manually.';
+    }
+  }
+
+  // Event listeners
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    updateConversion();
+  });
+
+  modeCombinedBtn.addEventListener('click', () => setInputMode('combined'));
+  modeSplitBtn.addEventListener('click', () => setInputMode('split'));
+
+  timeInput.addEventListener('input', updateConversion);
+  splitMinutes.addEventListener('input', updateConversion);
+  splitSeconds.addEventListener('input', updateConversion);
+  splitHundredths.addEventListener('input', updateConversion);
+
+  fromCourseSelect.addEventListener('change', () => {
+    const prevFrom = state.fromCourse;
+    state.fromCourse = fromCourseSelect.value as Course;
+    const rule = findEventRule(state.stroke, prevFrom, state.distance);
+    const mapped = rule?.distances[state.fromCourse];
+    if (mapped !== null && mapped !== undefined) {
+      state.distance = mapped;
+    }
+    syncDistanceOptions();
+    updateConversion();
+  });
+
+  toCourseSelect.addEventListener('change', () => {
+    state.toCourse = toCourseSelect.value as Course;
+    syncDistanceOptions();
+    updateConversion();
+  });
+
+  swapBtn.addEventListener('click', () => {
+    const prevFrom = state.fromCourse;
+    const prevTo = state.toCourse;
+    const rule = findEventRule(state.stroke, prevFrom, state.distance);
+    const mapped = rule?.distances[prevTo];
+
+    state.fromCourse = prevTo;
+    state.toCourse = prevFrom;
+    fromCourseSelect.value = state.fromCourse;
+    toCourseSelect.value = state.toCourse;
+
+    if (mapped !== null && mapped !== undefined) {
+      state.distance = mapped;
+    }
+
+    syncDistanceOptions();
+    updateConversion();
+  });
+
+  for (const btn of strokeButtons) {
+    btn.addEventListener('click', () => {
+      state.stroke = btn.dataset.stroke as Stroke;
+      syncStrokeButtons();
+      syncDistanceOptions();
+      updateConversion();
+    });
+  }
+
+  distanceSelect.addEventListener('change', () => {
+    state.distance = Number(distanceSelect.value);
+    syncDistanceOptions();
+    updateConversion();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state = { ...DEFAULT_STATE };
+    timeInput.value = DEFAULT_STATE.timeInput;
+    splitMinutes.value = '0';
+    splitSeconds.value = '50';
+    splitHundredths.value = '00';
+    fromCourseSelect.value = DEFAULT_STATE.fromCourse;
+    toCourseSelect.value = DEFAULT_STATE.toCourse;
+    setInputMode('combined');
+    syncStrokeButtons();
+    syncDistanceOptions();
+    updateConversion();
+    copyFeedback.textContent = '';
+    timeInput.focus();
+  });
+
+  copyTimeBtn.addEventListener('click', () => {
+    if (!lastResult || !lastResult.ok) return;
+    void copyText(
+      lastResult.convertedTime.formatted,
+      copyTimeLabel,
+      'Copy Time',
+      `Copied ${lastResult.convertedTime.formatted} to clipboard.`
+    );
+  });
+
+  copySummaryBtn.addEventListener('click', () => {
+    if (!lastResult || !lastResult.ok) return;
+    void copyText(
+      formatConversionSummary(lastResult),
+      copySummaryLabel,
+      'Copy Summary',
+      'Copied full conversion summary to clipboard.'
+    );
+  });
+
+  // Initialize
+  syncStrokeButtons();
+  syncDistanceOptions();
+  updateConversion();
+</script>
