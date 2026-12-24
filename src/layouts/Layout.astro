@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../lib/site.ts';
+import { PRODUCTION_DOMAIN_VERIFIED, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../lib/site.ts';
 
 interface Props {
   title?: string;
@@ -19,7 +19,7 @@ const {
 const base = Astro.site?.toString().replace(/\/$/, '') ?? SITE_URL;
 const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
 const canonicalUrl = new URL(normalizedPath, `${base}/`).toString();
-const isIndexable = !robots.includes('noindex');
+const emitCanonical = !robots.includes('noindex') && PRODUCTION_DOMAIN_VERIFIED;
 ---
 
 <!doctype html>
@@ -30,13 +30,13 @@ const isIndexable = !robots.includes('noindex');
     <meta name="theme-color" content="#fafafa" />
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
-    {isIndexable && <link rel="canonical" href={canonicalUrl} />}
+    {emitCanonical && <link rel="canonical" href={canonicalUrl} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {isIndexable && <meta property="og:url" content={canonicalUrl} />}
+    {emitCanonical && <meta property="og:url" content={canonicalUrl} />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

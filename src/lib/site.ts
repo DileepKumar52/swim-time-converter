@@ -1,11 +1,16 @@
 /**
- * Central site configuration.
- * Update SITE_URL and CONTACT_EMAIL before deploying to production.
+ * Central site configuration — single source of truth.
+ *
+ * Planned domain (NOT yet purchased or verified): swimtimeconvertertool.com
+ * Do NOT set SITE_URL to the planned domain or flip PRODUCTION_DOMAIN_VERIFIED
+ * to true until ownership and DNS/HTTPS verification are complete.
  */
 export const SITE_NAME = 'Swim Time Converter';
+export const PLANNED_DOMAIN = 'swimtimeconvertertool.com';
+export const PRODUCTION_DOMAIN_VERIFIED = false;
 export const SITE_URL = 'https://swimtimeconverter.example';
 export const SITE_DESCRIPTION =
-  'Convert swimming times between Short Course Yards (SCY), Short Course Meters (SCM), and Long Course Meters (LCM) using Colorado Time Systems / USA Swimming conversion standards.';
+  'Convert swimming times between SCY, SCM and LCM with our swim time converter. Compare pool performances, course differences and standard formulas.';
 
 /** Set to a real monitored inbox before publishing. Leave empty if unconfigured. */
 export const CONTACT_EMAIL = '';
