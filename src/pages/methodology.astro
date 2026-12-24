@@ -1,0 +1,138 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import {
+  EVENT_MAPPING_RULES,
+  METHODOLOGY_ATTRIBUTION,
+  METHODOLOGY_NAME,
+  STROKE_LIST,
+} from '../lib/conversion/data/standards.ts';
+---
+
+<ContentPage
+  title="Methodology"
+  description="Full documentation of the Colorado Time Systems / USA Swimming conversion formula, multipliers, stroke turn increments, event mappings, rounding policy, and limitations."
+  eyebrow="Methodology"
+  heading="Conversion Methodology"
+  lead="Every figure on this page is generated directly from the conversion engine configuration used by the calculator."
+  canonicalPath="/methodology/"
+>
+  <section class="space-y-3">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">Standard &amp; Attribution</h2>
+    <p>
+      <strong class="font-medium text-ink">{METHODOLOGY_NAME}.</strong> {METHODOLOGY_ATTRIBUTION}
+    </p>
+    <p>
+      These factors are <strong>gender-neutral</strong>: identical multipliers and turn increments apply regardless of swimmer gender, so the calculator does not include an arbitrary gender selector.
+    </p>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">Directional Formulas</h2>
+    <p>
+      Internal calculations use full double-precision seconds (<span class="font-mono text-xs text-ink">T</span>), event multiplier (<span class="font-mono text-xs text-ink">fFactor</span>), and turn increment (<span class="font-mono text-xs text-ink">fIncrement</span> in seconds):
+    </p>
+    <div class="overflow-x-auto rounded-[10px] border border-hairline bg-canvas-elevated">
+      <table class="w-full min-w-[440px] border-collapse text-left text-xs sm:text-sm">
+        <thead class="border-b border-hairline bg-hairline-soft">
+          <tr>
+            <th class="px-4 py-3 font-medium text-ink">Direction</th>
+            <th class="px-4 py-3 font-medium text-ink">Formula</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline font-mono text-xs sm:text-sm">
+          <tr>
+            <td class="px-4 py-2.5 text-ink">SCY → SCM</td>
+            <td class="px-4 py-2.5 text-body">T × fFactor</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2.5 text-ink">SCM → SCY</td>
+            <td class="px-4 py-2.5 text-body">T ÷ fFactor</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2.5 text-ink">SCM → LCM</td>
+            <td class="px-4 py-2.5 text-body">T + fIncrement</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2.5 text-ink">LCM → SCM</td>
+            <td class="px-4 py-2.5 text-body">T − fIncrement</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2.5 text-ink">SCY → LCM</td>
+            <td class="px-4 py-2.5 text-body">(T × fFactor) + fIncrement</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-2.5 text-ink">LCM → SCY</td>
+            <td class="px-4 py-2.5 text-body">(T − fIncrement) ÷ fFactor</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">Base Stroke Turn Increments</h2>
+    <p>
+      Base increments represent the turn adjustment per 50 units when crossing between a 25-unit short-course pool and a 50-meter long-course pool:
+    </p>
+    <div class="overflow-x-auto rounded-[10px] border border-hairline bg-canvas-elevated">
+      <table class="w-full min-w-[400px] border-collapse text-left text-xs sm:text-sm">
+        <thead class="border-b border-hairline bg-hairline-soft">
+          <tr>
+            <th class="px-4 py-3 font-medium text-ink">Stroke</th>
+            <th class="px-4 py-3 font-medium text-ink">Code</th>
+            <th class="px-4 py-3 font-medium text-ink">Base Increment (per 50)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline">
+          {STROKE_LIST.map((stroke) => (
+            <tr>
+              <td class="px-4 py-2.5 font-medium text-ink">{stroke.name}</td>
+              <td class="px-4 py-2.5 font-mono text-xs text-mute">{stroke.id}</td>
+              <td class="px-4 py-2.5 font-mono text-body tabular-nums">{stroke.baseIncrementSeconds.toFixed(2)}s</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">Complete Event Mapping Table</h2>
+    <div class="overflow-x-auto rounded-[10px] border border-hairline bg-canvas-elevated">
+      <table class="w-full min-w-[560px] border-collapse text-left text-xs sm:text-sm">
+        <thead class="border-b border-hairline bg-hairline-soft">
+          <tr>
+            <th class="px-4 py-3 font-medium text-ink">Event ID</th>
+            <th class="px-4 py-3 font-medium text-ink">SCY</th>
+            <th class="px-4 py-3 font-medium text-ink">SCM</th>
+            <th class="px-4 py-3 font-medium text-ink">LCM</th>
+            <th class="px-4 py-3 font-medium text-ink">fFactor</th>
+            <th class="px-4 py-3 font-medium text-ink">fIncrement</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline font-mono text-xs tabular-nums">
+          {EVENT_MAPPING_RULES.map((rule) => (
+            <tr>
+              <td class="px-4 py-2.5 font-medium text-ink">{rule.id}</td>
+              <td class="px-4 py-2.5 text-body">{rule.distances.SCY ?? '—'}</td>
+              <td class="px-4 py-2.5 text-body">{rule.distances.SCM ?? '—'}</td>
+              <td class="px-4 py-2.5 text-body">{rule.distances.LCM ?? 'Unavailable'}</td>
+              <td class="px-4 py-2.5 text-body">{rule.fFactor}</td>
+              <td class="px-4 py-2.5 text-body">{rule.fIncrementSeconds.toFixed(2)}s</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">Rounding, Precision &amp; Limitations</h2>
+    <ul class="list-disc space-y-2 pl-5">
+      <li><strong class="font-medium text-ink">Internal precision:</strong> Full IEEE-754 floating-point seconds are preserved during intermediate math to avoid cumulative rounding drift.</li>
+      <li><strong class="font-medium text-ink">Rounding policy:</strong> Displayed times and pace per 100 are rounded to the nearest hundredth of a second with clean carry-over (for example, <span class="font-mono text-xs text-ink">59.999</span> renders as <span class="font-mono text-xs text-ink">1:00.00</span>).</li>
+      <li><strong class="font-medium text-ink">100 IM exclusion:</strong> No standard Long Course Meters equivalent exists for the 100 Individual Medley because four 25-unit lengths cannot be swum in a 50-meter pool.</li>
+      <li><strong class="font-medium text-ink">Performance equivalency, not a guarantee:</strong> Formulas reflect historical population averages. Swimmers with strong underwater phases often outperform converted short-course benchmarks, while surface-speed specialists often excel in long course.</li>
+    </ul>
+  </section>
+</ContentPage>

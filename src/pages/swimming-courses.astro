@@ -1,0 +1,72 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+---
+
+<ContentPage
+  title="Swimming Courses"
+  description="Compare SCY (Short Course Yards), SCM (Short Course Meters), and LCM (Long Course Meters): pool lengths, turns, push-offs, and why distance alone does not convert swim times."
+  eyebrow="Pool Standards"
+  heading="Understanding Swimming Courses"
+  lead="Competitive swimming takes place in three standard pool formats. Pool length and measurement unit both shape race speed, turn counts, and competitive strategy."
+  canonicalPath="/swimming-courses/"
+>
+  <section class="space-y-3">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">Course Comparison</h2>
+    <div class="overflow-x-auto rounded-[10px] border border-hairline bg-canvas-elevated">
+      <table class="w-full min-w-[540px] border-collapse text-left text-xs sm:text-sm">
+        <thead class="border-b border-hairline bg-hairline-soft">
+          <tr>
+            <th class="px-4 py-3 font-medium text-ink">Course</th>
+            <th class="px-4 py-3 font-medium text-ink">Pool Length</th>
+            <th class="px-4 py-3 font-medium text-ink">Turns in 100</th>
+            <th class="px-4 py-3 font-medium text-ink">Turns in 200</th>
+            <th class="px-4 py-3 font-medium text-ink">Common Competition Use</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline">
+          <tr>
+            <td class="px-4 py-3 font-semibold text-ink">SCY</td>
+            <td class="px-4 py-3 font-mono text-body tabular-nums">25 yd (22.86 m)</td>
+            <td class="px-4 py-3 font-mono text-body tabular-nums">3</td>
+            <td class="px-4 py-3 font-mono text-body tabular-nums">7</td>
+            <td class="px-4 py-3 text-body">U.S. high school, NCAA, winter club</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-ink">SCM</td>
+            <td class="px-4 py-3 font-mono text-body tabular-nums">25 m</td>
+            <td class="px-4 py-3 font-mono text-body tabular-nums">3</td>
+            <td class="px-4 py-3 font-mono text-body tabular-nums">7</td>
+            <td class="px-4 py-3 text-body">World Aquatics SC, Masters, Europe</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-ink">LCM</td>
+            <td class="px-4 py-3 font-mono text-body tabular-nums">50 m</td>
+            <td class="px-4 py-3 font-mono text-body tabular-nums">1</td>
+            <td class="px-4 py-3 font-mono text-body tabular-nums">3</td>
+            <td class="px-4 py-3 text-body">Olympics, World Championships, summer meets</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">Short Course vs. Long Course</h2>
+    <p>
+      In <strong>short-course pools</strong> (25 yards or 25 meters), swimmers encounter a wall twice as often as in a <strong>long-course pool</strong> (50 meters). Every turn allows a swimmer to push off forcefully and streamline underwater, where drag is lower than swimming on the surface.
+    </p>
+    <p>
+      As a result, short-course times are significantly faster than long-course times for the same metric distance. For example, a 100-meter freestyle in SCM has 3 turns, while a 100-meter freestyle in LCM has only 1 turn.
+    </p>
+  </section>
+
+  <section class="space-y-3 border-t border-hairline pt-7">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink">Why Distance Math Alone Is Not Enough</h2>
+    <p>
+      Strictly speaking, 100 yards equals 91.44 meters, so dividing a yard time by 0.9144 (~multiplying by 1.0936) only converts physical distance. It ignores the competitive difference of starts, turns, breakouts, and underwater dolphin kicks.
+    </p>
+    <p>
+      For SCY to SCM, the standard swimming conversion multiplier is <span class="font-mono text-xs text-ink">1.11</span> (slightly higher than 1.0936). For SCY or SCM to LCM, an additional stroke-specific turn increment accounts for having half as many walls. See the <a href="/methodology/" class="font-medium text-ink underline underline-offset-2 hover:text-body focus-ring rounded-[2px]">Methodology</a> page for the complete table.
+    </p>
+  </section>
+</ContentPage>

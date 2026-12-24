@@ -1,15 +1,25 @@
 ---
 import '../styles/global.css';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../lib/site.ts';
 
 interface Props {
   title?: string;
   description?: string;
+  canonicalPath?: string;
+  robots?: string;
 }
 
 const {
-  title = 'Swim Time Converter — SCY, SCM & LCM',
-  description = 'Convert swimming times between Short Course Yards (SCY), Short Course Meters (SCM), and Long Course Meters (LCM) using Colorado Time Systems / USA Swimming conversion standards.',
+  title = `${SITE_NAME} — SCY, SCM & LCM`,
+  description = SITE_DESCRIPTION,
+  canonicalPath = Astro.url.pathname,
+  robots = 'index, follow',
 } = Astro.props;
+
+const base = Astro.site?.toString().replace(/\/$/, '') ?? SITE_URL;
+const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const canonicalUrl = new URL(normalizedPath, `${base}/`).toString();
+const isIndexable = !robots.includes('noindex');
 ---
 
 <!doctype html>
@@ -19,6 +29,15 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fafafa" />
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {isIndexable && <link rel="canonical" href={canonicalUrl} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {isIndexable && <meta property="og:url" content={canonicalUrl} />}
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />

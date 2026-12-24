@@ -1,10 +1,11 @@
 ---
+import { HEADER_NAV } from '../lib/site.ts';
 ---
 
 <header class="sticky top-0 z-30 border-b border-hairline bg-header backdrop-blur-xs">
   <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
     <a
-      href="#top"
+      href="/"
       class="inline-flex min-w-0 items-center gap-2.5 rounded-[6px] py-1 text-ink transition-opacity hover:opacity-80 focus-ring"
     >
       <span
@@ -25,30 +26,14 @@
 
     <div class="flex items-center gap-2 sm:gap-3">
       <nav aria-label="Page sections" class="hidden items-center gap-1 sm:flex">
-        <a
-          href="#calculator"
-          class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
-        >
-          Calculator
-        </a>
-        <a
-          href="#courses"
-          class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
-        >
-          Courses
-        </a>
-        <a
-          href="#methodology"
-          class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
-        >
-          Methodology
-        </a>
-        <a
-          href="#faq"
-          class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
-        >
-          FAQ
-        </a>
+        {HEADER_NAV.map((item) => (
+          <a
+            href={item.href}
+            class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
+          >
+            {item.label}
+          </a>
+        ))}
       </nav>
 
       <button
@@ -98,7 +83,7 @@
       </button>
 
       <a
-        href="#calculator"
+        href="/#calculator"
         class="inline-flex h-9 shrink-0 items-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-sm font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:hidden"
       >
         Convert
