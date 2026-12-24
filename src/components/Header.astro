@@ -1,14 +1,14 @@
 ---
 ---
 
-<header class="sticky top-0 z-30 border-b border-hairline bg-canvas/95 backdrop-blur-xs">
-  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+<header class="sticky top-0 z-30 border-b border-hairline bg-header backdrop-blur-xs">
+  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
     <a
       href="#top"
       class="inline-flex min-w-0 items-center gap-2.5 rounded-[6px] py-1 text-ink transition-opacity hover:opacity-80 focus-ring"
     >
       <span
-        class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-primary text-on-primary"
+        class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-primary bg-primary text-on-primary"
         aria-hidden="true"
       >
         <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -23,38 +23,144 @@
       </span>
     </a>
 
-    <nav aria-label="Page sections" class="hidden items-center gap-1 sm:flex">
+    <div class="flex items-center gap-2 sm:gap-3">
+      <nav aria-label="Page sections" class="hidden items-center gap-1 sm:flex">
+        <a
+          href="#calculator"
+          class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
+        >
+          Calculator
+        </a>
+        <a
+          href="#courses"
+          class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
+        >
+          Courses
+        </a>
+        <a
+          href="#methodology"
+          class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
+        >
+          Methodology
+        </a>
+        <a
+          href="#faq"
+          class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
+        >
+          FAQ
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        id="theme-toggle-btn"
+        aria-label="Switch to dark theme"
+        title="Switch to dark theme"
+        aria-pressed="false"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring"
+      >
+        <!-- Moon icon (shown in light mode to switch to dark) -->
+        <svg
+          data-icon="moon"
+          viewBox="0 0 24 24"
+          class="h-4 w-4 dark:hidden"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <!-- Sun icon (shown in dark mode to switch to light) -->
+        <svg
+          data-icon="sun"
+          viewBox="0 0 24 24"
+          class="hidden h-4 w-4 dark:block"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+      </button>
+
       <a
         href="#calculator"
-        class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
+        class="inline-flex h-9 shrink-0 items-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-sm font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover focus-ring sm:hidden"
       >
-        Calculator
+        Convert
       </a>
-      <a
-        href="#courses"
-        class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
-      >
-        Courses
-      </a>
-      <a
-        href="#methodology"
-        class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
-      >
-        Methodology
-      </a>
-      <a
-        href="#faq"
-        class="rounded-full px-3 py-1.5 text-sm text-body transition-colors hover:bg-hairline-soft hover:text-ink focus-ring"
-      >
-        FAQ
-      </a>
-    </nav>
-
-    <a
-      href="#calculator"
-      class="inline-flex h-8 shrink-0 items-center rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-sm font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-hairline-soft focus-ring sm:hidden"
-    >
-      Convert
-    </a>
+    </div>
   </div>
 </header>
+
+<script>
+  const STORAGE_KEY = 'swim-converter-theme';
+  const toggleBtn = document.getElementById('theme-toggle-btn') as HTMLButtonElement | null;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme: 'light' | 'dark', persist: boolean): void {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#000000' : '#fafafa');
+    }
+
+    if (toggleBtn) {
+      const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+      toggleBtn.setAttribute('aria-label', label);
+      toggleBtn.setAttribute('title', label);
+      toggleBtn.setAttribute('aria-pressed', String(isDark));
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+      } catch {
+        // Ignore storage errors (private browsing, quota, etc.)
+      }
+    }
+  }
+
+  function currentTheme(): 'light' | 'dark' {
+    return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  }
+
+  // Sync button ARIA state with the theme applied by the inline head script
+  applyTheme(currentTheme(), false);
+
+  toggleBtn?.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+  });
+
+  // Follow OS preference changes only when the user has not explicitly saved a choice
+  if (typeof window.matchMedia === 'function') {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    media.addEventListener('change', (event) => {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem(STORAGE_KEY);
+      } catch {
+        saved = null;
+      }
+      if (saved !== 'dark' && saved !== 'light') {
+        applyTheme(event.matches ? 'dark' : 'light', false);
+      }
+    });
+  }
+</script>

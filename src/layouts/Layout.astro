@@ -20,6 +20,11 @@ const {
     <meta name="theme-color" content="#fafafa" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,6 +32,30 @@ const {
       rel="stylesheet"
     />
     <title>{title}</title>
+    <script is:inline>
+      (function () {
+        const storageKey = 'swim-converter-theme';
+        const root = document.documentElement;
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        let saved = null;
+        try {
+          saved = localStorage.getItem(storageKey);
+        } catch {}
+
+        const prefersDark =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+
+        if (theme === 'dark') {
+          root.classList.add('dark');
+          if (themeMeta) themeMeta.setAttribute('content', '#000000');
+        } else {
+          root.classList.remove('dark');
+          if (themeMeta) themeMeta.setAttribute('content', '#fafafa');
+        }
+      })();
+    </script>
   </head>
   <body class="flex min-h-dvh flex-col bg-canvas text-ink antialiased">
     <a
