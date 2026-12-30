@@ -39,13 +39,13 @@ export const ja: TranslationDictionary = {
     button: '計算機を開く',
   },
   home: {
-    metaTitle: '水泳タイム換算ツール – SCY・SCM・LCM変換',
+    metaTitle: '水泳 タイム 換算ツール – 短水路・長水路・SCY・SCM・LCM',
     metaDescription:
-      '短水路ヤード(SCY)・短水路メートル(SCM)・長水路(LCM)の水泳タイムを換算。標準係数とターン加算で比較できます。',
+      '短水路(25m SCM/25yd SCY)と長水路(50m LCM)の水泳タイム換算・変換計算ツール。ヤード・メートル換算や標準係数に対応。',
     heroEyebrow: 'SCY · SCM · LCM',
-    heroH1: '水泳タイム換算ツール',
+    heroH1: '水泳 タイム 換算ツール',
     heroLead:
-      'Colorado Time Systems / USA Swimming標準に基づき、短水路ヤード（SCY）・短水路メートル（SCM）・長水路（LCM）の記録を相互換算します。',
+      'Colorado Time Systems / USA Swimming標準に基づき、短水路ヤード（SCY）・短水路メートル（SCM）・長水路（LCM）の水泳タイムを相互換算します。',
     calculatorH2: 'SCY・SCM・LCM間の水泳タイム換算',
     howToEyebrow: 'ステップ',
     howToH2: '換算ツールの使い方',
@@ -251,11 +251,12 @@ export const ja: TranslationDictionary = {
     paceParagraphs: ['内部では倍精度で計算し、表示時のみ1/100秒に丸めます。', '換算値は目安としてご利用ください。'],
   },
   swimmingCourses: {
-    title: 'プール種別 (SCY / SCM / LCM)',
-    description: 'SCY・SCM・LCMのプール長・ターン数・換算の比較。',
+    title: '短水路・長水路の違いとヤード・メートル換算',
+    description:
+      'SCY・SCM・LCMの違い、短水路(25m)と長水路(50m)のターン数比較、ヤードからメートル・メートルからヤードの水泳タイム換算を解説。',
     eyebrow: 'プール規格',
-    heading: 'プール種別を理解する',
-    lead: '競泳では3種類の標準プールが使用されます。',
+    heading: 'SCY・SCM・LCMと短水路・長水路の違い',
+    lead: '競泳では短水路（25yd・25m）と長水路（50m）の3種類の標準プールが使用されます。',
     tableHeading: 'プール比較表',
     colCourse: '規格',
     colLength: '長さ',
@@ -273,8 +274,9 @@ export const ja: TranslationDictionary = {
     ],
   },
   methodology: {
-    title: '計算方法と基準',
-    description: 'Colorado Time Systems / USA Swimming換算式・係数・ASA/UKとの違い。',
+    title: '計算方法・短水路 長水路 換算表',
+    description:
+      'Colorado Time Systems / USA Swimming標準の換算式・係数・ターン加算秒数・短水路/長水路換算表とASA/UK基準との違いを解説。',
     eyebrow: '計算方法',
     heading: '換算メソッド',
     lead: '本ページの数値は計算エンジンの設定値から自動生成されています。',

@@ -41,11 +41,11 @@ export const pt: TranslationDictionary = {
   home: {
     metaTitle: 'Conversor de Tempos de Natação – SCY, SCM e LCM',
     metaDescription:
-      'Converta tempos de natação entre SCY, SCM e LCM. Compare desempenhos em piscina curta e longa com fórmulas padrão.',
+      'Conversor e calculadora de tempos de natação entre piscina curta (25m, SCM/SCY) e piscina longa (50m, LCM). Converta jardas para metros e vice-versa.',
     heroEyebrow: 'SCY · SCM · LCM',
     heroH1: 'Conversor de Tempos de Natação',
     heroLead:
-      'Converta marcas entre piscina curta em jardas (SCY), piscina curta em metros (SCM) e piscina longa em metros (LCM) usando os padrões Colorado Time Systems / USA Swimming.',
+      'Use esta calculadora de tempos de natação para converter marcas entre piscina curta em jardas (SCY), piscina curta em metros (SCM, 25 m) e piscina longa em metros (LCM, 50 m) pelo padrão Colorado Time Systems / USA Swimming.',
     calculatorH2: 'Converter Tempos de Natação Entre SCY, SCM e LCM',
     howToEyebrow: 'Passo a passo',
     howToH2: 'Como Usar o Conversor',
@@ -63,7 +63,7 @@ export const pt: TranslationDictionary = {
     overviewP1:
       'Um conversor traduz um tempo de um formato de piscina para um equivalente estimado em outro, ajudando nadadores e técnicos a comparar temporadas e planejar provas.',
     overviewP2:
-      'Cada virada gera velocidade subaquática extra. Converter apenas por distância (100 jardas = 91,44 m) ignora esse ganho. Esta calculadora aplica a fórmula neutra Colorado Time Systems / USA Swimming com fator (1.11, 0.8925 ou 1.02) e incremento por estilo entre piscina curta e longa.',
+      'Cada virada (viragem em Portugal) gera velocidade subaquática extra. Converter apenas por distância (100 jardas = 91,44 m) ignora esse ganho. Esta calculadora aplica a fórmula neutra Colorado Time Systems / USA Swimming com fator (1.11, 0.8925 ou 1.02) e incremento por estilo entre piscina curta e longa.',
     overviewLinkPrefix: 'Veja todos os coeficientes e regras na página de',
     overviewLinkText: 'Metodologia',
     coursesEyebrow: 'Padrões de piscina',
@@ -157,7 +157,7 @@ export const pt: TranslationDictionary = {
       BK: { name: 'Costas', pillLabel: 'Costas' },
       BR: { name: 'Peito', pillLabel: 'Peito' },
       FL: { name: 'Borboleta', pillLabel: 'Borboleta' },
-      IM: { name: 'Medley individual', pillLabel: 'Medley' },
+      IM: { name: 'Medley / Estilos', pillLabel: 'Medley' },
     },
     errors: {
       EMPTY: 'Digite um tempo de natação (ex.: 59.82 ou 1:05.30).',
@@ -251,11 +251,12 @@ export const pt: TranslationDictionary = {
     paceParagraphs: ['Ritmo calculado em precisão total antes do arredondamento.', 'Conversões são estimativas.'],
   },
   swimmingCourses: {
-    title: 'Tipos de piscina (SCY, SCM e LCM)',
-    description: 'Compare SCY, SCM e LCM: comprimentos, viradas e conversões metros/jardas.',
+    title: 'Piscina Curta vs. Longa (SCY, SCM e LCM)',
+    description:
+      'Diferença entre piscina curta (25m) e longa (50m): converter SCY para LCM, SCM para SCY, jardas para metros e metros para jardas na natação.',
     eyebrow: 'Padrões de piscina',
-    heading: 'Entender os tipos de piscina',
-    lead: 'Três formatos padrão definem a natação competitiva.',
+    heading: 'Diferença entre Piscina Curta e Longa (SCY, SCM e LCM)',
+    lead: 'Três formatos padrão definem a natação competitiva: piscina curta (25 yd / 25 m) e piscina longa (50 m).',
     tableHeading: 'Comparativo',
     colCourse: 'Piscina',
     colLength: 'Comprimento',
@@ -273,8 +274,9 @@ export const pt: TranslationDictionary = {
     ],
   },
   methodology: {
-    title: 'Metodologia e padrões',
-    description: 'Fórmula Colorado Time Systems / USA Swimming, fatores, incrementos e comparação com ASA/UK.',
+    title: 'Metodologia & Tabela de Conversão',
+    description:
+      'Tabela de conversão de tempos de natação (Colorado Time Systems / USA Swimming), fatores, viradas e diferenças frente às tabelas ASA/UK.',
     eyebrow: 'Metodologia',
     heading: 'Metodologia de conversão',
     lead: 'Valores gerados diretamente da configuração do motor.',

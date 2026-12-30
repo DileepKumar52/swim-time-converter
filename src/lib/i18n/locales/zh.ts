@@ -38,11 +38,13 @@ export const zh: TranslationDictionary = {
     button: '打开计算器',
   },
   home: {
-    metaTitle: '游泳成绩换算器 – SCY、SCM 与 LCM 转换',
-    metaDescription: '在短池码(SCY)、短池米(SCM)和长池米(LCM)之间换算游泳成绩，采用标准系数与转身加时公式。',
+    metaTitle: '游泳成绩换算器 – 短池・长池・SCY・SCM・LCM转换',
+    metaDescription:
+      '在线游泳成绩换算器（游泳时间转换器）：支持短池(25米SCM/25码SCY)与长池(50米LCM)互转，以及码转米、米转码成绩计算。',
     heroEyebrow: 'SCY · SCM · LCM',
     heroH1: '游泳成绩换算器',
-    heroLead: '基于 Colorado Time Systems / USA Swimming 标准，在短池码（SCY）、短池米（SCM）和长池米（LCM）之间精确换算比赛成绩。',
+    heroLead:
+      '使用这款游泳时间转换器，基于 Colorado Time Systems / USA Swimming 标准，在短池码（SCY）、短池米（SCM）和长池米（LCM）之间精确换算比赛成绩。',
     calculatorH2: '在 SCY、SCM 和 LCM 之间换算游泳成绩',
     howToEyebrow: '步骤',
     howToH2: '如何使用游泳成绩换算器',
@@ -246,11 +248,12 @@ export const zh: TranslationDictionary = {
     paceParagraphs: ['内部保持双精度计算，仅在显示时四舍五入至百分秒。', '换算结果仅供参考。'],
   },
   swimmingCourses: {
-    title: '泳池类型 (SCY / SCM / LCM)',
-    description: '对比 SCY、SCM 与 LCM 的池长、转身次数与码米换算差异。',
+    title: '短池与长池区别 (SCY、SCM、LCM) – 码转米与米转码',
+    description:
+      '详解 SCY、SCM、LCM 区别：短池(25米)与长池(50米)转身差异、SCY转LCM、SCM转SCY、码转米及米转码游泳成绩换算原理。',
     eyebrow: '泳池标准',
-    heading: '了解泳池类型',
-    lead: '竞技游泳主要使用三种标准泳池规格。',
+    heading: 'SCY、SCM 与 LCM 区别（短池 vs 长池）',
+    lead: '竞技游泳主要使用短池（25码/25米）和长池（50米）三种标准泳池规格。',
     tableHeading: '泳池对比',
     colCourse: '泳池',
     colLength: '长度',
@@ -268,8 +271,9 @@ export const zh: TranslationDictionary = {
     ],
   },
   methodology: {
-    title: '换算方法与标准',
-    description: 'Colorado Time Systems / USA Swimming 公式、系数、转身加时及与 ASA/UK 的区别。',
+    title: '换算方法与短池长池换算表',
+    description:
+      '公开 Colorado Time Systems / USA Swimming 换算公式、系数、转身加时及游泳短池长池换算表，并说明与 ASA/UK 标准的区别。',
     eyebrow: '换算方法',
     heading: '换算方法',
     lead: '以下全部数据均直接来自计算引擎配置。',

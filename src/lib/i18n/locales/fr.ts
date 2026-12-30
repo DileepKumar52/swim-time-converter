@@ -39,13 +39,13 @@ export const fr: TranslationDictionary = {
     button: 'Ouvrir le calculateur',
   },
   home: {
-    metaTitle: 'Convertisseur de Temps de Natation – SCY, SCM & LCM',
+    metaTitle: 'Convertisseur Temps Natation – 25m, 50m, SCY, SCM, LCM',
     metaDescription:
-      'Convertissez vos temps de natation entre SCY, SCM et LCM. Comparez les performances en petit et grand bassin avec des formules standard.',
+      'Convertisseur et calculateur de temps de natation : passez de petit bassin (25 m, SCM/SCY) à grand bassin (50 m, LCM). Équivalences et formules standard.',
     heroEyebrow: 'SCY · SCM · LCM',
     heroH1: 'Convertisseur de Temps de Natation',
     heroLead:
-      'Convertissez vos temps entre petit bassin en yards (SCY), petit bassin en mètres (SCM) et grand bassin de 50 m (LCM) selon les standards Colorado Time Systems / USA Swimming.',
+      'Utilisez ce calculateur pour convertir vos temps entre petit bassin en yards (SCY), petit bassin en mètres (SCM, 25 m) et grand bassin (LCM, 50 m) selon la formule Colorado Time Systems / USA Swimming.',
     calculatorH2: 'Convertir les Temps de Natation Entre SCY, SCM et LCM',
     howToEyebrow: 'Étapes',
     howToH2: 'Comment Utiliser le Convertisseur',
@@ -273,11 +273,12 @@ export const fr: TranslationDictionary = {
     ],
   },
   swimmingCourses: {
-    title: 'Types de bassins (SCY, SCM & LCM)',
-    description: 'Comparez SCY, SCM et LCM : longueurs, virages et conversions mètres/yards.',
+    title: 'Petit Bassin & Grand Bassin (SCY, SCM, LCM)',
+    description:
+      'Différence entre SCY, SCM et LCM : convertisseur 25m 50m natation, yards en mètres et mètres en yards. Comparatif complet des virages.',
     eyebrow: 'Standards de bassin',
-    heading: 'Comprendre les types de bassins',
-    lead: 'Trois formats de bassin structurent la natation de compétition.',
+    heading: 'Différence entre SCY, SCM et LCM (25 m vs 50 m)',
+    lead: 'Trois formats de bassin structurent la natation de compétition : petit bassin (25 yd / 25 m) et grand bassin (50 m).',
     tableHeading: 'Comparatif des bassins',
     colCourse: 'Bassin',
     colLength: 'Longueur',
@@ -295,8 +296,9 @@ export const fr: TranslationDictionary = {
     ],
   },
   methodology: {
-    title: 'Méthodologie et standards',
-    description: 'Documentation de la formule Colorado Time Systems / USA Swimming, facteurs, incréments et différences avec ASA/UK.',
+    title: 'Méthodologie & Table de Conversion 25m 50m',
+    description:
+      'Formule Colorado Time Systems / USA Swimming, incréments (majoration) et distinction claire face aux tables officielles FFN et ASA/UK.',
     eyebrow: 'Méthodologie',
     heading: 'Méthodologie de conversion',
     lead: 'Toutes les valeurs ci-dessous proviennent directement de la configuration du moteur.',
@@ -315,8 +317,9 @@ export const fr: TranslationDictionary = {
     mappingHeading: 'Table complète de correspondance',
     colEventId: 'ID Épreuve',
     unavailableLabel: 'Indisponible',
-    otherStandardsHeading: 'Autres standards nationaux (ASA / Swim England)',
-    otherStandardsBody: 'Au Royaume-Uni, ASA (Swim England) publie ses propres tables SCM/LCM. Cet outil n’implémente pas les tables ASA/UK.',
+    otherStandardsHeading: 'Autres standards nationaux (FFN / ASA / Swim England)',
+    otherStandardsBody:
+      'En France, la FFN utilise sa propre table de conversion officielle (système de majoration entre 25 m et 50 m). Au Royaume-Uni, ASA (Swim England) publie également ses propres tables SCM/LCM. Bien que notre incrément de virage joue un rôle similaire à une majoration, cet outil implémente uniquement la formule Colorado Time Systems / USA Swimming et n’est pas la table officielle FFN ni ASA/UK.',
     limitsHeading: 'Arrondi, précision et limites',
     limitsBullets: [
       'Précision interne IEEE-754 complète.',
@@ -326,7 +329,7 @@ export const fr: TranslationDictionary = {
     ],
   },
   contact: {
-    title: 'Contact',
+    title: 'Nous contacter',
     description: 'Comment contacter Swim Time Converter pour toute question ou signalement.',
     eyebrow: 'Contact',
     heading: 'Contact',

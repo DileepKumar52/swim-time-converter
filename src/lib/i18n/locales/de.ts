@@ -39,13 +39,13 @@ export const de: TranslationDictionary = {
     button: 'Rechner öffnen',
   },
   home: {
-    metaTitle: 'Schwimmzeiten-Umrechner – SCY, SCM & LCM',
+    metaTitle: 'Schwimmzeiten Umrechner – Kurzbahn, Langbahn, SCY',
     metaDescription:
-      'Rechne Schwimmzeiten zwischen SCY, SCM und LCM um. Vergleiche Kurzbahn- und Langbahnleistungen mit Standardformeln und Wendenaufschlägen.',
+      'Schwimmzeiten Umrechner & Kurzbahn Langbahn Rechner für 25m (SCM), 50m (LCM) und 25 Yards (SCY). Mit Wendenaufschlag und Standardformel.',
     heroEyebrow: 'SCY · SCM · LCM',
-    heroH1: 'Schwimmzeiten-Umrechner',
+    heroH1: 'Schwimmzeiten Umrechner',
     heroLead:
-      'Rechne Wettkampfzeiten zwischen Kurzbahn Yards (SCY), Kurzbahn Meter (SCM) und Langbahn Meter (LCM) nach Colorado Time Systems / USA Swimming Standards um.',
+      'Rechne Schwimmzeiten zwischen Kurzbahn Yards (SCY), Kurzbahn Meter (SCM, 25 m) und Langbahn Meter (LCM, 50 m) nach der Formel Colorado Time Systems / USA Swimming um.',
     calculatorH2: 'Schwimmzeiten zwischen SCY, SCM und LCM umrechnen',
     howToEyebrow: 'Schritt für Schritt',
     howToH2: 'So nutzt du den Umrechner',
@@ -156,7 +156,7 @@ export const de: TranslationDictionary = {
       FR: { name: 'Freistil', pillLabel: 'Freistil' },
       BK: { name: 'Rücken', pillLabel: 'Rücken' },
       BR: { name: 'Brust', pillLabel: 'Brust' },
-      FL: { name: 'Schmetterling', pillLabel: 'Delphin' },
+      FL: { name: 'Schmetterling (Delfin)', pillLabel: 'Delphin' },
       IM: { name: 'Lagen', pillLabel: 'Lagen' },
     },
     errors: {
@@ -251,11 +251,12 @@ export const de: TranslationDictionary = {
     paceParagraphs: ['Die 100er-Pace wird in voller Genauigkeit berechnet und erst bei der Anzeige gerundet.', 'Umgerechnete Zeiten sind Näherungswerte.'],
   },
   swimmingCourses: {
-    title: 'Bahnlängen (SCY, SCM & LCM)',
-    description: 'Vergleich von SCY, SCM und LCM: Beckenlängen, Wenden und Umrechnung zwischen Metern und Yards.',
+    title: 'Kurzbahn vs. Langbahn (SCY, SCM & LCM)',
+    description:
+      'Unterschied SCY, SCM und LCM: Kurzbahn (25m) auf Langbahn (50m) umrechnen, Yards in Meter und Meter in Yards Schwimmen.',
     eyebrow: 'Beckenstandards',
-    heading: 'Bahnlängen verstehen',
-    lead: 'Drei Standardbecken prägen den Schwimmsport.',
+    heading: 'Unterschied SCY, SCM & LCM (Kurzbahn vs. Langbahn)',
+    lead: 'Drei Standardbecken prägen den Schwimmsport: Kurzbahn (25 yd / 25 m) und Langbahn (50 m).',
     tableHeading: 'Beckenvergleich',
     colCourse: 'Bahn',
     colLength: 'Länge',
@@ -273,8 +274,9 @@ export const de: TranslationDictionary = {
     ],
   },
   methodology: {
-    title: 'Methodik & Standards',
-    description: 'Dokumentation der Colorado Time Systems / USA Swimming Formel, Faktoren, Wendenaufschläge und Unterschiede zu ASA/UK.',
+    title: 'Methodik & Umrechnungstabelle 25m 50m',
+    description:
+      'Umrechnungstabelle Schwimmen (Colorado Time Systems / USA Swimming), Wendenaufschläge und Abgrenzung zu offiziellen DSV- und ASA/UK-Tabellen.',
     eyebrow: 'Methodik',
     heading: 'Umrechnungsmethodik',
     lead: 'Alle Werte stammen direkt aus der Konfiguration der Rechen-Engine.',
@@ -293,8 +295,9 @@ export const de: TranslationDictionary = {
     mappingHeading: 'Vollständige Zuordnungstabelle',
     colEventId: 'Strecken-ID',
     unavailableLabel: 'Nicht verfügbar',
-    otherStandardsHeading: 'Andere Standards (ASA / Swim England)',
-    otherStandardsBody: 'In Großbritannien nutzt ASA (Swim England) eigene SCM/LCM-Tabellen. Diese werden hier nicht implementiert.',
+    otherStandardsHeading: 'Andere nationale Standards (DSV / ASA / Swim England)',
+    otherStandardsBody:
+      'Im deutschsprachigen Raum gelten für offizielle Meldungen gegebenenfalls DSV-Regelungen bzw. eigene Umrechnungstabellen; in Großbritannien nutzt ASA (Swim England) eigene SCM/LCM-Tabellen. Dieser Rechner implementiert ausschließlich die Formel Colorado Time Systems / USA Swimming und keine offiziellen DSV- oder ASA/UK-Tabellen.',
     limitsHeading: 'Rundung, Präzision & Grenzen',
     limitsBullets: [
       'Volle IEEE-754-Genauigkeit intern.',

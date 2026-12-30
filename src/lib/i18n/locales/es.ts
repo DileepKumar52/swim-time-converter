@@ -41,11 +41,11 @@ export const es: TranslationDictionary = {
   home: {
     metaTitle: 'Conversor de Tiempos de Natación – SCY, SCM y LCM',
     metaDescription:
-      'Convierte tiempos de natación entre SCY, SCM y LCM. Compara marcas de piscina, diferencias de viraje y fórmulas estándar de conversión.',
+      'Conversor y calculadora de tiempos de natación entre piscina corta (SCY, SCM) y piscina larga (LCM). Convierte de metros a yardas y compara marcas.',
     heroEyebrow: 'SCY · SCM · LCM',
     heroH1: 'Conversor de Tiempos de Natación',
     heroLead:
-      'Convierte marcas de carrera entre piscina corta en yardas (SCY), piscina corta en metros (SCM) y piscina larga en metros (LCM) según los estándares Colorado Time Systems / USA Swimming.',
+      'Usa esta calculadora de tiempos de natación para convertir marcas entre piscina corta en yardas (SCY), piscina corta en metros (SCM) y piscina larga en metros (LCM) según el estándar Colorado Time Systems / USA Swimming.',
     calculatorH2: 'Convierte Tiempos de Natación Entre SCY, SCM y LCM',
     howToEyebrow: 'Paso a paso',
     howToH2: 'Cómo Usar el Conversor de Tiempos',
@@ -92,7 +92,7 @@ export const es: TranslationDictionary = {
       SCM: {
         title: 'Piscina corta en metros',
         lengthLabel: '25 metros',
-        body: 'Habitual en campeonatos internacionales de piscina corta y categoría Máster. Tiene el mismo número de virajes que SCY, pero cada largo es un 9,4% más largo.',
+        body: 'Habitual en campeonatos internacionales de piscina corta (alberca de 25 m en México) y categoría Máster. Tiene los mismos virajes que SCY, pero cada largo es un 9,4% más largo.',
       },
       LCM: {
         title: 'Piscina larga en metros',
@@ -105,7 +105,7 @@ export const es: TranslationDictionary = {
     strokesEyebrow: 'Pruebas admitidas',
     strokesH2: 'Conversión de Tiempos Según el Estilo',
     strokesLead:
-      'Los virajes influyen de forma distinta en cada estilo: la braza genera mayores diferencias entre piscina corta y larga que la espalda. Cada estilo aplica su incremento por cada 50 unidades:',
+      'Los virajes influyen de forma distinta en cada estilo: braza (pecho en Latinoamérica) genera mayores diferencias entre piscina corta y larga que espalda. Cada estilo aplica su incremento por cada 50 unidades:',
     strokesTable: {
       stroke: 'Estilo',
       increment: 'Incremento / 50',
@@ -186,9 +186,9 @@ export const es: TranslationDictionary = {
     strokes: {
       FR: { name: 'Estilo libre', pillLabel: 'Libre' },
       BK: { name: 'Espalda', pillLabel: 'Espalda' },
-      BR: { name: 'Braza', pillLabel: 'Braza' },
+      BR: { name: 'Braza / Pecho', pillLabel: 'Braza' },
       FL: { name: 'Mariposa', pillLabel: 'Mariposa' },
-      IM: { name: 'Estilos individual', pillLabel: 'Estilos' },
+      IM: { name: 'Estilos / Combinado', pillLabel: 'Estilos' },
     },
     errors: {
       EMPTY: 'Introduce un tiempo de natación (por ejemplo, 59.82 o 1:05.30).',
@@ -355,12 +355,12 @@ export const es: TranslationDictionary = {
     ],
   },
   swimmingCourses: {
-    title: 'Tipos de piscina (SCY, SCM y LCM)',
+    title: 'Piscina Corta y Larga (SCY, SCM, LCM)',
     description:
-      'Compara longitudes, virajes y diferencias entre piscinas SCY, SCM y LCM para conversiones de metros a yardas y de piscina corta a larga.',
+      'Diferencia entre SCY, SCM y LCM: piscina corta vs larga (25m y 50m), convertir de metros a yardas y de yardas a metros en natación.',
     eyebrow: 'Estándares de piscina',
-    heading: 'Comprender los tipos de piscina',
-    lead: 'La natación competitiva se disputa en tres formatos de piscina. La longitud y la unidad afectan directamente a los virajes y al tiempo final.',
+    heading: 'Diferencia entre SCY, SCM y LCM',
+    lead: 'La natación competitiva se disputa en tres formatos de piscina (o alberca). La longitud y la unidad afectan directamente a los virajes y al tiempo final.',
     tableHeading: 'Comparativa de piscinas',
     colCourse: 'Piscina',
     colLength: 'Longitud',
@@ -389,9 +389,9 @@ export const es: TranslationDictionary = {
     ],
   },
   methodology: {
-    title: 'Metodología y estándares',
+    title: 'Metodología y Tabla de Conversión',
     description:
-      'Documentación de la fórmula Colorado Time Systems / USA Swimming, factores, incrementos de viraje y diferencias frente a ASA/Reino Unido.',
+      'Tabla de conversión de tiempos de natación con fórmula Colorado Time Systems / USA Swimming, factores, incrementos y diferencias frente a ASA/UK.',
     eyebrow: 'Metodología',
     heading: 'Metodología de conversión',
     lead: 'Todos los datos de esta página se generan directamente desde la configuración del motor de conversión.',
